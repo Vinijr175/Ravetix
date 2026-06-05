@@ -1,0 +1,374 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ravepass - Find your next rave</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-bright": "#f9f9f9",
+                  "surface-tint": "#6d3bd7",
+                  "text-muted": "#666666",
+                  "secondary": "#5e5e5e",
+                  "background": "#f9f9f9",
+                  "on-primary-container": "#fffbff",
+                  "secondary-container": "#e2e2e2",
+                  "surface-dim": "#dadada",
+                  "tertiary-fixed-dim": "#ffb869",
+                  "on-error": "#ffffff",
+                  "surface-container-high": "#e8e8e8",
+                  "on-secondary": "#ffffff",
+                  "secondary-fixed-dim": "#c6c6c6",
+                  "surface-container-low": "#f3f3f4",
+                  "outline": "#7b7486",
+                  "on-error-container": "#93000a",
+                  "on-tertiary-container": "#fffbff",
+                  "on-secondary-container": "#646464",
+                  "on-secondary-fixed-variant": "#474747",
+                  "surface-container-highest": "#e2e2e2",
+                  "surface-variant": "#e2e2e2",
+                  "on-secondary-fixed": "#1b1b1b",
+                  "secondary-fixed": "#e2e2e2",
+                  "error": "#ba1a1a",
+                  "on-tertiary-fixed": "#2c1700",
+                  "inverse-on-surface": "#f0f1f1",
+                  "primary-fixed-dim": "#d0bcff",
+                  "inverse-primary": "#d0bcff",
+                  "tertiary": "#855000",
+                  "on-tertiary": "#ffffff",
+                  "tertiary-container": "#a76500",
+                  "border-default": "#000000",
+                  "on-background": "#1a1c1c",
+                  "outline-variant": "#cbc3d7",
+                  "primary-container": "#8455ef",
+                  "surface": "#f9f9f9",
+                  "primary": "#6b38d4",
+                  "on-tertiary-fixed-variant": "#673d00",
+                  "surface-container-lowest": "#ffffff",
+                  "on-surface": "#1a1c1c",
+                  "inverse-surface": "#2f3131",
+                  "surface-subtle": "#F2F2F2",
+                  "surface-container": "#eeeeee",
+                  "error-container": "#ffdad6",
+                  "on-primary": "#ffffff",
+                  "on-primary-fixed-variant": "#5516be",
+                  "primary-fixed": "#e9ddff",
+                  "tertiary-fixed": "#ffdcbb",
+                  "on-primary-fixed": "#23005c",
+                  "on-surface-variant": "#494454"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "gutter": "24px",
+                  "base": "8px",
+                  "container-max": "1200px",
+                  "margin-mobile": "16px",
+                  "margin-desktop": "40px"
+          },
+          "fontFamily": {
+                  "body-md": ["Hanken Grotesk"],
+                  "label-caps": ["Hanken Grotesk"],
+                  "headline-lg": ["Hanken Grotesk"],
+                  "button": ["Hanken Grotesk"],
+                  "headline-md": ["Hanken Grotesk"],
+                  "headline-lg-mobile": ["Hanken Grotesk"],
+                  "headline-xl": ["Hanken Grotesk"],
+                  "body-lg": ["Hanken Grotesk"]
+          },
+          "fontSize": {
+                  "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                  "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                  "button": ["14px", {"lineHeight": "1", "fontWeight": "600"}],
+                  "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                  "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                  "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                  "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Hanken Grotesk', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed-dim">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky z-50 bg-surface border-b border-default">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface" href="/">ravepass</a>
+<div class="hidden md:flex items-center bg-surface-subtle border border-default px-4 py-2 w-80">
+<span class="material-symbols-outlined text-text-muted text-[20px] mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full placeholder:text-text-muted" placeholder="Search events..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md" href="#">Discover</a>
+<a class="text-on-surface hover:text-primary transition-colors font-body-md text-body-md" href="#">Host an Event</a>
+<a class="text-on-surface hover:text-primary transition-colors font-body-md text-body-md" href="#">About</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 font-button text-button text-on-surface hover:text-primary transition-colors active:scale-95">Sign In</button>
+<button class="px-5 py-2 bg-primary text-on-primary font-button text-button border-2 border-default active:scale-95 transition-transform">Sign Up</button>
+</div>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-gutter">
+<!-- Hero Section -->
+<section class="mt-16 mb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7">
+<h1 class="font-headline-xl text-headline-xl mb-6">Find your<br>next rave.</h1>
+<p class="font-body-lg text-body-lg text-text-muted max-w-xl mb-10">
+          Discover the most electrifying events across the globe. From underground warehouse sets to sun-soaked festivals, ravepass connects you to the beat.
+        </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 font-button text-button border-2 border-default hover:bg-primary-container transition-colors">EXPLORE EVENTS</button>
+<button class="bg-surface text-on-surface px-8 py-4 font-button text-button border-2 border-default hover:bg-surface-subtle transition-colors">HOW IT WORKS</button>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square border-2 border-default overflow-hidden">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="A high-contrast cinematic shot of a silhouetted crowd at a massive music festival with intense purple laser beams cutting through a smoky atmosphere. The lighting is dramatic and brutalist, featuring sharp edges and deep black shadows. The scene captures the energy of a live concert with a minimalist, professional photography style that emphasizes scale and movement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB81-ZHSTJM1os6ymFDsCPt3twzxH_wlE9VMykIAsxlXbXeT8tTdYL2xSumtAyOhNTLsyjzUKqKkLaBg67p_qqzAJPgrO9TyBpXYUqk9Aq4i6pNxknFWcCno2lQlznsS71D37jj08oe2IDxyw3HXNwHCP0Iogd9nRVm4rLKwMo1uLzjt2S6wQiVvTDMY-ETCdvZ33u3-G5gn6zUXY0nL0EUmqSEVA6obr2WnQPCkKQbqBRddzkXusIOb8akjClQoyJR8sYvbXeWoJwj">
+</div>
+<div class="absolute -bottom-6 -left-6 bg-primary border-2 border-default p-6 hidden md:block">
+<div class="font-headline-lg text-on-primary">2.4k+</div>
+<div class="font-label-caps text-on-primary/80">LIVE EVENTS TODAY</div>
+</div>
+</div>
+</section>
+<!-- Category Filter -->
+<section class="mb-12">
+<div class="flex items-center justify-between border-b-2 border-default pb-4 overflow-x-auto">
+<div class="flex gap-8 whitespace-nowrap">
+<button class="font-button text-button text-on-surface border-b-4 border-primary pb-4 -mb-[18px]">All Events</button>
+<button class="font-button text-button text-text-muted hover:text-on-surface pb-4 transition-colors">Music</button>
+<button class="font-button text-button text-text-muted hover:text-on-surface pb-4 transition-colors">Workshops</button>
+<button class="font-button text-button text-text-muted hover:text-on-surface pb-4 transition-colors">Nightlife</button>
+<button class="font-button text-button text-text-muted hover:text-on-surface pb-4 transition-colors">Art</button>
+</div>
+<button class="hidden md:flex items-center gap-2 font-button text-button text-on-surface border-2 border-default px-4 py-2 active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+          FILTERS
+        </button>
+</div>
+</section>
+<!-- Event Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Event Card 1 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic neon-lit warehouse interior with high ceilings and industrial pipes, flooded with pulsating violet and magenta lights. The composition is clean and architectural, focusing on the geometry of the space. Minimalist aesthetic with a professional concert-lighting mood, capturing the anticipation of an underground electronic music event." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATyIWgwaffIs3hPCA7vTCGfqpdv7kfXdX8tl__UH5S8R2iuQg8HdtQSPoXeHVqwo04aJYJXkYv6qPbiSrm4BXHHnKlUUZMR8Jmsuror7fgjN4E3r7ukdJoAhCIJ0HAcT2pAJAcAUfWmz3vr1KZmAmm76Zq7AegcEvW9dxsw7KT1d0l6IP8NeZPGPYmX3oAmW4G0F_kX-BOkCRBYGUUQIgb0KtzSet42tzwVGLPLCCJkwfImkFa--P3D3OxcemIjgghI-F28KUeaFLV">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">₦45,000</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Midnight Summer Fest</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Lagos, Nigeria
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">AUG 24, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+<!-- Event Card 2 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of high-end professional DJ equipment and turntables in a dimly lit studio setting. Atmospheric smoke drifts across the scene, caught in a single sharp beam of white light. The aesthetic is starkly minimalist and brutalist, with heavy focus on metallic textures and technical precision in a monochromatic palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtunl-rv-acLlBm86VGLDldvNxbYTXR2zgYT8Ts9jKCvKy0V-WdcjQmi9UwnhTsOk5kyyjG7YgitfbYGGCr5PmHbN9kRDHvimZLsiCUGcBbwzvJCp6roYOuRtQIGD2M3o7tSPXvt2NCSR7wrndSrinp-s-3alErZZ2ah2lFRzLo1vaad_4xQPdYWgrJt9DfIqTdAel9AxLJHYZWz36qy8cJ8hl9FWO66KEU788FBTXppL2tNjIWOLveteCa5wwbfXUMM8n_CEdcGLg">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">FREE ENTRY</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Techno Workshop 101</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Victoria Island, Lagos
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">SEP 02, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+<!-- Event Card 3 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A wide-angle landscape shot of a vibrant beachfront bar at dusk in Nigeria. The sky is a deep indigo, contrasted by warm amber glowing lanterns and sleek minimalist white furniture. The atmosphere is sophisticated and energetic, reflecting a premium nightlife experience with a sharp, high-contrast visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh2eDKe3dXIbuOq2q9_fKfKqalLyBF6x-Ai5xAnM4yjGp5HSKV2B4akDhrk9yw9EeBO6GrrT6izVIfH7NzikjErX-GTQ5zMoEgGQhXEu-tpX49nATEMcVJFytxwgn332XXArZYcJf-WC_OVwSMLSRPVUD-wkb0FrTX_4XOJ2sGfF5pNyBCH4TqoJCfuiOrnd_3QdmtoC1fTZhsxqZM80wgW06R9WT4-79hoUdeNKkNkqZZcpfCOiux8XHVB50KFFc-FIpUDnWxTGrV">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">₦15,000</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Coastal Rhythms</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Lekki, Nigeria
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">SEP 15, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+<!-- Event Card 4 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract light trails of vibrant purple and electric blue moving through a dark, high-contrast space. The imagery is conceptual and energetic, suggesting speed and rhythm. Minimalist composition with a focus on color blocking and sharp boundaries between light and void, creating a contemporary digital art feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9yuiafRxmHvNyH4QN0vN1DUR-WCcChb_-gux8ysLp6xFXK3lZ7n0z_itgZIw2_Bckr1hw6w0Q_BxT8SEJ0KATCV6h_aqyfl7t4WLkug9lFajaugNabrFNwaAk8DauzG2cmyQ8JNz-Ss7f9jagfhHcBI7hhhdSxXh8AeqSMwLLVO_P26eLoR_ZE0VfxgjJoDBBG5S6waipteU9NMYz5h1eZe66MtW38SPUjTfL6mtNO3tuiXu9V7AlHiKtP-AEVZRMbRYx1zHQSIA2">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">₦75,000</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Neo-Soul Sanctuary</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Abuja, Nigeria
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">OCT 05, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+<!-- Event Card 5 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An industrial-style concrete stage featuring a large glowing circular LED screen displaying generative art. The lighting is cold and clinical with sharp, high-contrast shadows. The vibe is brutally modern and high-tech, perfect for a contemporary electronic music performance. Pristine white and deep black palette with purple accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPegfehJjHZvLtHxlPf6f2yFlds1ag3RwBULDI4PlCYvKpH1c95VqZ2XlsE5_F2yc0R6SCNMPSoNwe2WSm3VLCEXzTbt7KM778D-wRre2SIYKVG6TOK6xhWMLVuGEiEL5nM6_AM0vL3Nc61nOZPbnjsb72rL8S6nT1eQY3PW2lEx5ecoLNEb4DIHhiAIJeiIF-EPNKH-tkciEyWcO24C7ePowz9gnj5gj3X6JcJJNX34aQaW5Sit0mQ8WyfUtTJcXKo07b4eLeGvIy">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">₦30,000</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Underground Echoes</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Surulere, Lagos
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">OCT 12, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+<!-- Event Card 6 -->
+<article class="group border border-default bg-surface hover:translate-y-[-4px] transition-transform duration-200">
+<div class="aspect-[4/3] border-b border-default overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist architectural shot of a modern gallery space with large floor-to-ceiling windows showing a Lagos skyline at sunset. The interior is sparse with brutalist concrete walls and sharp-edged furniture. Warm light mixes with the indigo sky, creating a high-contrast and sophisticated setting for a private gathering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYgWKLIFaO7V3Wckn9cpcEGhkEem5QjBlbgMvk5H6vXafPbqN0esyeL2947TnySrXNW3jhFJTsVOWWpCTFhBbA-QwEwlMYi2jEPBiUrrrsquyK7LYwb6R_qvAivDzYaNmnNzKxGdgX_ew1RhzfUL_BMM70l9zHENkV4IpHOznKO-qVfsELo-0T5WdIVKoDmBqvNYDh-U18ZYR4Epz_TVokjfcDinrK0CONG5hbSupaTm4PTRmzvDlLx8i5PwDbjXpt7C6k8cR2OSQk">
+<div class="absolute top-4 right-4 bg-primary text-on-primary px-3 py-1 font-label-caps border border-default">INVITE ONLY</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md mb-1">Horizon Rooftop Sessions</h3>
+<p class="text-text-muted font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="location_on">location_on</span>
+                Eko Atlantic, Lagos
+              </p>
+</div>
+<button class="p-2 border border-default hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-[20px]" data-icon="favorite">favorite</span>
+</button>
+</div>
+<div class="border-t border-default pt-4 flex justify-between items-center">
+<span class="font-label-caps text-primary">OCT 20, 2024</span>
+<button class="font-button text-button underline underline-offset-4 hover:text-primary transition-colors">VIEW DETAILS</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Load More -->
+<div class="mt-20 flex justify-center">
+<button class="px-12 py-4 border-2 border-default font-button text-button hover:bg-on-surface hover:text-surface transition-colors active:scale-95">LOAD MORE EVENTS</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-16 border-t border-default bg-surface">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4 mb-8 md:mb-0">
+<span class="font-headline-md text-headline-md font-black text-on-surface">ravepass</span>
+<p class="font-body-md text-body-md text-text-muted text-center md:text-left">© 2026 ravepass. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<div class="flex flex-col gap-3 items-center md:items-start">
+<span class="font-label-caps text-on-surface mb-2">PLATFORM</span>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary hover:underline underline-offset-4 transition-colors" href="#">Terms</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary hover:underline underline-offset-4 transition-colors" href="#">Privacy</a>
+</div>
+<div class="flex flex-col gap-3 items-center md:items-start">
+<span class="font-label-caps text-on-surface mb-2">COMMUNITY</span>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary hover:underline underline-offset-4 transition-colors" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary hover:underline underline-offset-4 transition-colors" href="#">Support</a>
+</div>
+<div class="flex flex-col gap-3 items-center md:items-start">
+<span class="font-label-caps text-on-surface mb-2">CONTACT</span>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary hover:underline underline-offset-4 transition-colors" href="#">Contact</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions and subtle hover effects
+    document.querySelectorAll('.active\\:scale-95').forEach(button => {
+      button.addEventListener('mousedown', () => button.classList.add('scale-95'));
+      button.addEventListener('mouseup', () => button.classList.remove('scale-95'));
+      button.addEventListener('mouseleave', () => button.classList.remove('scale-95'));
+    });
+
+    // Simple sticky nav shadow reveal on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+    });
+  </script>
+
+
+</body></html>

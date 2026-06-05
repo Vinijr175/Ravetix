@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ravepass Organizer Portal - Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary": "#d0bcff",
+                  "tertiary-fixed-dim": "#cebdff",
+                  "on-error-container": "#ffdad6",
+                  "inverse-primary": "#6d3bd7",
+                  "surface-variant": "#353437",
+                  "on-error": "#690005",
+                  "surface-tint": "#d0bcff",
+                  "on-primary-fixed": "#23005c",
+                  "on-secondary-fixed": "#1a1c1c",
+                  "on-primary": "#3c0091",
+                  "surface-dim": "#131315",
+                  "error": "#ffb4ab",
+                  "surface-bright": "#39393b",
+                  "on-background": "#e5e1e4",
+                  "primary-fixed": "#e9ddff",
+                  "error-container": "#93000a",
+                  "primary-fixed-dim": "#d0bcff",
+                  "outline-variant": "#494454",
+                  "tertiary-fixed": "#e8ddff",
+                  "surface-container": "#201f22",
+                  "tertiary": "#cebdff",
+                  "inverse-surface": "#e5e1e4",
+                  "on-tertiary-fixed": "#21005e",
+                  "on-secondary-fixed-variant": "#454747",
+                  "outline": "#958ea0",
+                  "surface-container-highest": "#353437",
+                  "background": "#131315",
+                  "on-primary-container": "#340080",
+                  "inverse-on-surface": "#313032",
+                  "secondary-fixed-dim": "#c6c6c7",
+                  "surface": "#131315",
+                  "on-secondary-container": "#b4b5b5",
+                  "on-tertiary-container": "#31057e",
+                  "primary-container": "#a078ff",
+                  "surface-container-low": "#1c1b1d",
+                  "surface-container-lowest": "#0e0e10",
+                  "secondary-fixed": "#e2e2e2",
+                  "secondary-container": "#454747",
+                  "tertiary-container": "#9b7fed",
+                  "on-tertiary-fixed-variant": "#4f319c",
+                  "on-secondary": "#2f3131",
+                  "on-surface-variant": "#cbc3d7",
+                  "on-surface": "#e5e1e4",
+                  "surface-container-high": "#2a2a2c",
+                  "on-primary-fixed-variant": "#5516be",
+                  "secondary": "#c6c6c7",
+                  "on-tertiary": "#381385"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "spacing": {
+                  "xs": "4px",
+                  "xl": "80px",
+                  "lg": "48px",
+                  "max-width": "1200px",
+                  "sm": "12px",
+                  "base": "8px",
+                  "md": "24px",
+                  "gutter": "24px",
+                  "margin": "32px"
+          },
+          "fontFamily": {
+                  "body-md": ["Hanken Grotesk"],
+                  "headline-lg": ["Hanken Grotesk"],
+                  "body-sm": ["Hanken Grotesk"],
+                  "label-sm": ["Hanken Grotesk"],
+                  "headline-sm": ["Hanken Grotesk"],
+                  "label-md": ["Hanken Grotesk"],
+                  "headline-xl-mobile": ["Hanken Grotesk"],
+                  "body-lg": ["Hanken Grotesk"],
+                  "headline-lg-mobile": ["Hanken Grotesk"],
+                  "headline-xl": ["Hanken Grotesk"],
+                  "headline-md": ["Hanken Grotesk"]
+          },
+          "fontSize": {
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                  "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "headline-xl-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                  "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                  "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                  "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    body { font-family: 'Hanken Grotesk', sans-serif; }
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #494454; border-radius: 10px; }
+    
+    /* Animation for bar charts */
+    @keyframes grow { from { height: 0; } to { height: var(--final-height); } }
+    .bar-grow { animation: grow 1s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 h-full w-64 border-r border-outline-variant bg-surface">
+<div class="px-md py-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Ravepass</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Organizer Portal</p>
+</div>
+<nav class="flex-1 px-sm">
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm p-sm rounded-lg text-primary font-bold border-r-2 border-primary bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-md text-body-md">Payouts</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-sm p-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="p-md border-t border-outline-variant flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="Organizer Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwA4MsZEnxeMEnb4kVQAUB7XNOwHAtl4vqDw_4-rPR8LrsdQuDjpZiY6HU0fbRUBlJsrmJiOxtrBdauRzotlQhZXMrQG2Qi0PVcWMeB2J76c54HiWPYs5Us72HyT8lXK162U9MCA-ryQSSd0B9KddTm4g4xtlCkEQ8M_0IA-XwYi-C7ibYTet_lCPDjKtkxgIO9Kr3H12rYpjReXXYQKBd4dsXAe6swSlaIZ3TdIltTIINUkdNC4q6oV7gnn7sWUgTfCmP7x51Bie5"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Lead Organizer</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-md w-full h-16 border-b border-outline-variant bg-surface">
+<div class="flex items-center gap-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 font-body-md text-body-md focus:ring-1 focus:ring-primary focus:outline-none transition-all w-64 group-hover:border-outline" placeholder="Search analytics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin max-w-max-width mx-auto">
+<!-- Page Title & Controls -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-md mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Lagos Soundcity 2024</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Performance metrics for Nov 14 - Nov 28</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+            Last 14 Days
+          </button>
+<button class="flex items-center gap-xs px-md py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">download</span>
+            Export Report
+          </button>
+</div>
+</div>
+<!-- High-level KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-lg">
+<div class="bg-surface-container border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Revenue</p>
+<span class="text-primary material-symbols-outlined">payments</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">₦4,250,000</p>
+<p class="font-label-sm text-label-sm text-primary mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined !text-[12px]">trending_up</span> +12.5% from last week
+          </p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Tickets Sold</p>
+<span class="text-primary material-symbols-outlined">confirmation_number</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">1,842</p>
+<p class="font-label-sm text-label-sm text-primary mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined !text-[12px]">trending_up</span> 85% of capacity
+          </p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Conversion Rate</p>
+<span class="text-primary material-symbols-outlined">shopping_cart_checkout</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">4.8%</p>
+<p class="font-label-sm text-label-sm text-error mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined !text-[12px]">trending_down</span> -0.3% from last week
+          </p>
+</div>
+<div class="bg-surface-container border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-start mb-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">Total Views</p>
+<span class="text-primary material-symbols-outlined">visibility</span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface">38,500</p>
+<p class="font-label-sm text-label-sm text-primary mt-xs flex items-center gap-xs">
+<span class="material-symbols-outlined !text-[12px]">trending_up</span> +22% organic growth
+          </p>
+</div>
+</div>
+<!-- Main Analytics Canvas -->
+<div class="bento-grid">
+<!-- Ticket Sales Bar Chart -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container border border-outline-variant p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm">Sales Velocity</h3>
+<div class="flex gap-xs">
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span> VIP</span>
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-outline-variant"></span> General</span>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-xs border-b border-outline-variant pb-xs">
+<!-- Mock Bar Chart -->
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 40%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 20%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 55%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 30%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 45%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 35%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 70%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 40%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 85%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 50%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 95%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 60%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="flex-1 flex flex-col items-center group relative">
+<div class="w-full flex flex-col justify-end gap-1 h-full">
+<div class="w-full bg-primary rounded-t-xs bar-grow" style="--final-height: 60%;"></div>
+<div class="w-full bg-outline-variant rounded-t-xs bar-grow" style="--final-height: 30%;"></div>
+</div>
+<span class="mt-2 font-label-sm text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Marketing Sources -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container border border-outline-variant p-md rounded-xl">
+<h3 class="font-headline-sm text-headline-sm mb-md">Marketing Source</h3>
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface">Instagram Ad</span>
+<span class="text-on-surface-variant">42% (₦1.78M)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[42%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface">Direct Link</span>
+<span class="text-on-surface-variant">28% (₦1.19M)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[28%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface">Twitter (X)</span>
+<span class="text-on-surface-variant">15% (₦637k)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[15%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface">Referral Partner</span>
+<span class="text-on-surface-variant">10% (₦425k)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[10%]"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-md font-label-md">
+<span class="text-on-surface">Other</span>
+<span class="text-on-surface-variant">5% (₦212k)</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[5%]"></div>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-2 border border-outline-variant rounded-lg font-label-md text-label-md hover:bg-surface-container-high transition-colors">View Tracking Links</button>
+</div>
+<!-- Geographic Demographics -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Attendee Origin</h3>
+<div class="flex items-center gap-xs font-label-md text-label-md text-primary">
+<span class="material-symbols-outlined !text-[16px]">location_on</span> Lagos, Nigeria
+            </div>
+</div>
+<div class="h-80 relative bg-surface-container-low">
+<div class="absolute inset-0 grayscale opacity-40 mix-blend-overlay" data-location="Lagos" style="">
+<!-- Placeholder for map - in real app would use a map library -->
+<img alt="Map of Lagos" class="w-full h-full object-cover" data-alt="A stylized, high-contrast dark mode map visualization of Lagos, Nigeria, highlighting urban density and coastal areas with glowing purple hotspots and minimalist vector lines. The aesthetic is clean, professional, and data-driven, using deep black backgrounds and neon primary purple accents to denote high attendee concentration zones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVm1-x-9ABR0XmIgWL4pwibj8jwid4xpTUL2lczzauk9V7GKqb7wtCRKj82F_sFJr30BpY-COGtgGDvGUf1SpIlYCO2V1s8mkjbtrpGCdP1YmSikgJCF5sYneUbSqx_2JlfRjt5MftzkHc5LPqbiEUx8VWp0uKfJPck44YZCJirqniak29maXQUHeF3aj6Q3MEQCe9__wQSNQD88nvH93kC7cq3QZs7XOxCiLxacef52119gyw5oyiG93Eb74eeyQEB2VVEVTL9xKv"/>
+</div>
+<div class="absolute inset-0 p-md flex flex-col justify-end">
+<div class="grid grid-cols-3 gap-md">
+<div class="bg-background/80 backdrop-blur-md p-sm border border-outline-variant rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ikeja</p>
+<p class="font-headline-sm text-headline-sm">45%</p>
+</div>
+<div class="bg-background/80 backdrop-blur-md p-sm border border-outline-variant rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Lekki</p>
+<p class="font-headline-sm text-headline-sm">32%</p>
+</div>
+<div class="bg-background/80 backdrop-blur-md p-sm border border-outline-variant rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Surulere</p>
+<p class="font-headline-sm text-headline-sm">18%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Device & Platform Demographics -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container border border-outline-variant p-md rounded-xl">
+<h3 class="font-headline-sm text-headline-sm mb-md">Device Analytics</h3>
+<div class="flex flex-col h-full justify-between pb-md">
+<div class="flex items-center justify-center py-lg relative">
+<!-- Donut Chart Component -->
+<div class="w-40 h-40 rounded-full border-[12px] border-primary border-r-outline-variant border-b-outline-variant rotate-45"></div>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<p class="font-headline-md text-headline-md">74%</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Mobile</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md pt-md border-t border-outline-variant">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+<div>
+<p class="font-label-md text-label-md">iOS</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">42% (773 sales)</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">android</span>
+<div>
+<p class="font-label-md text-label-md">Android</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">32% (589 sales)</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">laptop_mac</span>
+<div>
+<p class="font-label-md text-label-md">Desktop</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">21% (386 sales)</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant">tablet</span>
+<div>
+<p class="font-label-md text-label-md">Tablet</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">5% (92 sales)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="flex justify-between items-center px-md py-md mt-lg border-t border-outline-variant w-full">
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 Ravepass. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Terms</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Support</a>
+</div>
+</footer>
+</div>
+</main>
+<script>
+    // Micro-interactions for hover effects on bar chart
+    document.querySelectorAll('.group').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        el.querySelector('.bg-primary').style.filter = 'brightness(1.2)';
+      });
+      el.addEventListener('mouseleave', () => {
+        el.querySelector('.bg-primary').style.filter = 'none';
+      });
+    });
+  </script>
+</body></html>

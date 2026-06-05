@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | ravepass</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#6d3bd7",
+                        "text-muted": "#666666",
+                        "secondary": "#5e5e5e",
+                        "background": "#f9f9f9",
+                        "on-primary-container": "#fffbff",
+                        "secondary-container": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "tertiary-fixed-dim": "#ffb869",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-low": "#f3f3f4",
+                        "outline": "#7b7486",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "on-secondary-container": "#646464",
+                        "on-secondary-fixed-variant": "#474747",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary-fixed": "#1b1b1b",
+                        "secondary-fixed": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#2c1700",
+                        "inverse-on-surface": "#f0f1f1",
+                        "primary-fixed-dim": "#d0bcff",
+                        "inverse-primary": "#d0bcff",
+                        "tertiary": "#855000",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#a76500",
+                        "border-default": "#000000",
+                        "on-background": "#1a1c1c",
+                        "outline-variant": "#cbc3d7",
+                        "primary-container": "#8455ef",
+                        "surface": "#f9f9f9",
+                        "primary": "#6b38d4",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "inverse-surface": "#2f3131",
+                        "surface-subtle": "#F2F2F2",
+                        "surface-container": "#eeeeee",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#5516be",
+                        "primary-fixed": "#e9ddff",
+                        "tertiary-fixed": "#ffdcbb",
+                        "on-primary-fixed": "#23005c",
+                        "on-surface-variant": "#494454"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "button": ["Hanken Grotesk"],
+                        "headline-md": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "button": ["14px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input:focus {
+            outline: none !important;
+            border-width: 2px !important;
+            border-color: #000000 !important;
+            box-shadow: none !important;
+        }
+        .progress-bar-segment {
+            height: 4px;
+            background-color: #F2F2F2;
+        }
+        .progress-bar-active {
+            background-color: #8B5CF6;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="bg-surface w-full top-0 sticky border-b border-default z-50">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface" href="#">ravepass</a>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface font-body-md text-body-md font-bold border-b-2 border-primary pb-1" href="#">Discover</a>
+<a class="text-on-surface font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">Host an Event</a>
+<a class="text-on-surface font-body-md text-body-md hover:text-primary transition-colors duration-200" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-button text-button px-4 py-2 cursor-pointer active:scale-95 transition-colors">Sign In</button>
+<button class="bg-primary text-on-primary font-button text-button px-6 py-2 border-2 border-default cursor-pointer active:scale-95 transition-all">Sign Up</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-gutter py-12">
+<!-- Checkout Header & Progress -->
+<div class="mb-16">
+<h1 class="font-headline-xl text-headline-xl mb-8">Checkout</h1>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between font-label-caps text-label-caps uppercase text-text-muted">
+<span class="text-primary font-bold">Details</span>
+<span class="">Payment</span>
+<span class="">Success</span>
+</div>
+<div class="w-full grid grid-cols-3 gap-1">
+<div class="progress-bar-segment progress-bar-active"></div>
+<div class="progress-bar-segment"></div>
+<div class="progress-bar-segment"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+<!-- Left Side: Form -->
+<section class="md:col-span-7">
+<div class="flex flex-col gap-8">
+<div>
+<h2 class="font-headline-md text-headline-md mb-6 uppercase tracking-tight">Attendee Information</h2>
+<div class="space-y-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase">Full Name</label>
+<input class="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all" placeholder="e.g. Alex Rivera" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase">Email Address</label>
+<input class="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all" placeholder="alex@ravepass.com" type="email"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps uppercase">Phone Number</label>
+<input class="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-secondary-container">
+<div class="flex items-center gap-3 group cursor-pointer">
+<div class="w-5 h-5 border-2 border-default flex items-center justify-center bg-white group-hover:bg-surface-subtle transition-colors">
+<span class="material-symbols-outlined text-xs font-bold hidden">check</span>
+</div>
+<span class="font-body-md text-body-md">Keep me updated on future events and exclusive drops.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Order Summary -->
+<aside class="md:col-span-5">
+<div class="border-2 border-default p-8 bg-white">
+<h2 class="font-headline-md text-headline-md mb-8 uppercase tracking-tight">Order Summary</h2>
+<div class="space-y-6 mb-8">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-body-md">Midnight Theory - Early Bird</p>
+<p class="text-text-muted font-label-caps uppercase mt-1">x2 Tickets</p>
+</div>
+<p class="font-bold">₦120,000.00</p>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-body-md">VIP Backstage Add-on</p>
+<p class="text-text-muted font-label-caps uppercase mt-1">x1 Access</p>
+</div>
+<p class="font-bold">₦45,000.00</p>
+</div>
+</div>
+<div class="h-[1px] bg-default w-full mb-6"></div>
+<div class="space-y-2 mb-8">
+<div class="flex justify-between text-text-muted font-body-md">
+<span class="">Subtotal</span>
+<span class="">₦165,000.00</span>
+</div>
+<div class="flex justify-between text-text-muted font-body-md">
+<span class="">Service Fee</span>
+<span class="">₦8,500.00</span>
+</div>
+<div class="flex justify-between pt-4">
+<span class="font-headline-md text-headline-md uppercase font-black">Total</span>
+<span class="font-headline-md text-headline-md font-black">₦173,500.00</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-5 px-8 border-2 border-default font-headline-md text-headline-md font-bold uppercase tracking-widest hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-[0px] active:translate-y-[0px] transition-transform flex items-center justify-center gap-3 group">
+                        Pay Now
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<p class="text-center text-text-muted font-label-caps uppercase mt-6 tracking-wider">Secure Encrypted Checkout</p>
+</div>
+<!-- Event Details Card -->
+<div class="mt-8 border border-default p-6 bg-surface-container-low flex gap-4">
+<img alt="Event Image" class="w-24 h-24 object-cover border border-default grayscale contrast-125" data-alt="A gritty, high-contrast black and white photograph of a packed warehouse party. Laser beams cut through heavy smoke and fog, illuminating the silhouettes of a dancing crowd. The visual style is raw and brutalist, emphasizing geometric shapes formed by light and shadow in a dark industrial setting. The mood is intense and high-energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-wpxXG-Qy32XafuHueV5_4AJGWY6DDlEehUyNRc8DyED8JEeIqA9y1qwDO19E5NLrKX_IQ9cBMqbdNV16SaC0xw9MjQh6P1-fGWYIjcdNdPf92pymj6DVnwH6kGDQsmWBgLqC3-4aOFhWBBYhm-SP4AXxuL0Sp7d6d-xgutMr2KuBKfZ9FuxDWT_wiX0xjeR03wFTnR6AQr24ZV-4mqmzmg8k2jtSyU6hcXhmrq6R1pk31PBUTkrSKrdKB87kTbIHqfEQVLON9-B9"/>
+<div>
+<p class="font-label-caps text-label-caps text-primary uppercase">Event Details</p>
+<h3 class="font-headline-md text-headline-md leading-tight mt-1">Midnight Theory</h3>
+<div class="flex flex-col gap-1 mt-2 text-text-muted font-body-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                                Oct 24, 2024
+                            </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                                The Grid, Berlin
+                            </div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface w-full mt-16 border-t border-default">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 max-w-container-max mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md font-black text-on-surface">ravepass</span>
+<p class="text-text-muted font-body-md">© 2026 ravepass. All rights reserved.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-8">
+<a class="text-text-muted hover:text-primary transition-colors font-body-md underline-offset-4 hover:underline" href="#">Terms</a>
+<a class="text-text-muted hover:text-primary transition-colors font-body-md underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="text-text-muted hover:text-primary transition-colors font-body-md underline-offset-4 hover:underline" href="#">Contact</a>
+<a class="text-text-muted hover:text-primary transition-colors font-body-md underline-offset-4 hover:underline" href="#">Instagram</a>
+<a class="text-text-muted hover:text-primary transition-colors font-body-md underline-offset-4 hover:underline" href="#">Support</a>
+</nav>
+</div>
+</footer>
+<script>
+        // Micro-interactions for checkboxes
+        document.querySelectorAll('.group.cursor-pointer').forEach(checkbox => {
+            checkbox.addEventListener('click', () => {
+                const icon = checkbox.querySelector('.material-symbols-outlined');
+                icon.classList.toggle('hidden');
+                checkbox.querySelector('.w-5').classList.toggle('bg-primary');
+                checkbox.querySelector('.w-5').classList.toggle('border-primary');
+                icon.classList.toggle('text-white');
+            });
+        });
+
+        // Simple button active state effect
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

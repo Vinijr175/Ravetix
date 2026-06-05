@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ravepass Organizer Portal | Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#d0bcff",
+                    "tertiary-fixed-dim": "#cebdff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#6d3bd7",
+                    "surface-variant": "#353437",
+                    "on-error": "#690005",
+                    "surface-tint": "#d0bcff",
+                    "on-primary-fixed": "#23005c",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-primary": "#3c0091",
+                    "surface-dim": "#131315",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#39393b",
+                    "on-background": "#e5e1e4",
+                    "primary-fixed": "#e9ddff",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "tertiary-fixed": "#e8ddff",
+                    "surface-container": "#201f22",
+                    "tertiary": "#cebdff",
+                    "inverse-surface": "#e5e1e4",
+                    "on-tertiary-fixed": "#21005e",
+                    "on-secondary-fixed-variant": "#454747",
+                    "outline": "#958ea0",
+                    "surface-container-highest": "#353437",
+                    "background": "#131315",
+                    "on-primary-container": "#340080",
+                    "inverse-on-surface": "#313032",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "surface": "#131315",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-tertiary-container": "#31057e",
+                    "primary-container": "#a078ff",
+                    "surface-container-low": "#1c1b1d",
+                    "surface-container-lowest": "#0e0e10",
+                    "secondary-fixed": "#e2e2e2",
+                    "secondary-container": "#454747",
+                    "tertiary-container": "#9b7fed",
+                    "on-tertiary-fixed-variant": "#4f319c",
+                    "on-secondary": "#2f3131",
+                    "on-surface-variant": "#cbc3d7",
+                    "on-surface": "#e5e1e4",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-fixed-variant": "#5516be",
+                    "secondary": "#c6c6c7",
+                    "on-tertiary": "#381385"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "max-width": "1200px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-xl-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            border-color: #d0bcff;
+            background-color: #201f22;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e10; }
+        ::-webkit-scrollbar-thumb { background: #353437; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #494454; }
+    </style>
+</head>
+<body class="flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 h-full w-64 border-r border-outline-variant bg-surface">
+<div class="p-md">
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Ravepass</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Organizer Portal</p>
+</div>
+<nav class="flex-1 mt-md">
+<a class="flex items-center px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center px-md py-sm text-primary font-bold border-r-2 border-primary bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="event">event</span>
+                Events
+            </a>
+<a class="flex items-center px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="analytics">analytics</span>
+                Analytics
+            </a>
+<a class="flex items-center px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="payments">payments</span>
+                Payouts
+            </a>
+<div class="mt-auto pb-md">
+<a class="flex items-center px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80 font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 w-[calc(100%-16rem)] flex flex-col h-screen overflow-y-auto">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between px-md w-full h-16 border-b border-outline-variant bg-surface sticky top-0 z-50">
+<div class="flex items-center flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-2 text-on-surface focus:outline-none focus:ring-1 focus:ring-primary font-body-md" placeholder="Search events..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help">help</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Organizer Profile" data-alt="A professional headshot of a creative event organizer with a modern, minimalist background. The lighting is soft and cinematic, with cool blue and purple highlights reflecting a high-end nightlife aesthetic. The subject is wearing stylish dark attire, embodying the sophisticated Ravepass brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqihdDN7BY2ApoMP5NhuvsW7dvZR6_9zZ1fYlmxYz8bqBgrj8oATOFumrsBgNnCnjdi7HsCLOJj5asC5Zwh661AnozRqWMxR8pye6v-bFjV4Uu-Wp8bRos2SKp3KICX0Hvu9TiCtGLqbyXWyM01SynbXQom1XJ0odHOc3fRQ6jVqCsFDllIwE9ggxNW59vegCgkBrdnrjVdT8wqmFOjsF7RjozYOZr9RKiHXW-MJMI15KFCMuvcuVimtUoZVCyNrKqieVAPE0tvpND"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-margin flex-1">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Manage Events</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Create, edit, and track your event performance.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary-container px-md py-sm rounded font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-lg">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    CREATE NEW EVENT
+                </button>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-wrap items-center gap-sm mb-lg bg-surface-container-low p-sm rounded-lg border border-outline-variant">
+<div class="flex items-center gap-2 px-sm py-xs bg-surface-container-high rounded border border-outline-variant text-on-surface font-label-md">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                    Filter By:
+                </div>
+<select class="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border">
+<option>All Statuses</option>
+<option>Live</option>
+<option>Draft</option>
+<option>Ended</option>
+</select>
+<select class="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border">
+<option>All Categories</option>
+<option>Electronic</option>
+<option>Techno</option>
+<option>House</option>
+</select>
+<div class="relative">
+<input class="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border" type="date"/>
+</div>
+<button class="ml-auto text-primary font-label-md hover:underline transition-all">Clear All</button>
+</div>
+<!-- Events Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Event Card 1 -->
+<div class="bento-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A vibrant night club atmosphere with intense violet and deep purple laser beams cutting through a haze-filled room. The image captures the energetic motion of a high-end techno event with a minimalist, high-contrast composition. Sharp light geometries frame the scene, creating a sense of sophisticated underground nightlife." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_pFPMl_SDEkmq6dMbAfXtmiwyw-4aqs4nkR8Vxn-GvWwfySqDQteI6ui4U8TqOUdOJyP8CCM7XFOm8GONiK3pU1zaIZXr7Ohyl_agZd1-YKc4PiVddo_9Gp292ZGjt8GA7wdPK-PjAKV9h27cQcmXe2rfmdq3sb3XWe8yqNyAbBXqVaP9aXgYzkENVOYD4Ty1dLAaxWj5WJnAtWTIH4MbaiJovjkgVLopRTZI26iXjQX6U76K6HwQ0vrN2sMVwVcTZDLLUOTJS8mu"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-primary text-on-primary-container px-sm py-xs rounded-full font-label-sm text-label-sm uppercase tracking-widest">Live</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Midnight Pulse: Berlin Edition</h3>
+<div class="flex items-center text-on-surface-variant font-label-md mb-md">
+<span class="material-symbols-outlined text-[16px] mr-xs" data-icon="calendar_today">calendar_today</span>
+                                Oct 24, 2024 • 11:00 PM
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-lg">
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tickets Sold</p>
+<div class="flex items-end gap-1">
+<span class="font-headline-sm text-headline-sm text-primary">482</span>
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">/ 500</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Revenue</p>
+<span class="font-headline-sm text-headline-sm text-on-surface">$14,460</span>
+</div>
+</div>
+<div class="mt-auto flex gap-xs pt-md border-t border-outline-variant">
+<button class="flex-1 bg-surface-container-highest text-on-surface py-2 rounded font-label-md hover:bg-outline-variant transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+                                Edit
+                            </button>
+<button class="flex-1 border border-outline-variant text-on-surface-variant py-2 rounded font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+                                Public
+                            </button>
+<button class="p-2 border border-outline-variant text-on-surface-variant rounded hover:text-primary transition-colors" title="Manage Attendees">
+<span class="material-symbols-outlined text-[20px]" data-icon="group">group</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="bento-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist outdoor stage setup during the blue hour of dusk. Architectural stage lighting in soft lavender and charcoal tones illuminates a sleek geometric DJ booth. The atmosphere is calm yet expectant, captured in a high-contrast style that emphasizes crisp lines and luxurious negative space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3g7r8VeUq7DCI2G9sc_RCkhf3o1dIm5EltJ-tcUqqeZz4QYHU3uPpS7yoMB_sAyE61oYQa7rmTnQ2GRLTpmbj0-ezE8_DXKNp3MwZ10IQi6afzx2psjr5Y_oOGq2SQBjfnwPjJWAm5pmI-pRSsahKGsHkD0xfw-O41oYyPY0ZWXVVReza4wcFbYB_6iKI56GOnS7W5BSieKjCdj2zVKVE7lv_6LlSlngSGYi0DgD9mxtpgpOHpNvNFtGozZraT_p4rPYg3VewQEm6"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-surface-container-highest text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm uppercase tracking-widest">Draft</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Subterranean Echoes</h3>
+<div class="flex items-center text-on-surface-variant font-label-md mb-md">
+<span class="material-symbols-outlined text-[16px] mr-xs" data-icon="calendar_today">calendar_today</span>
+                                Nov 12, 2024 • 10:00 PM
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-lg opacity-50">
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tickets Sold</p>
+<div class="flex items-end gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">0</span>
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">/ 300</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Revenue</p>
+<span class="font-headline-sm text-headline-sm text-on-surface">$0.00</span>
+</div>
+</div>
+<div class="mt-auto flex gap-xs pt-md border-t border-outline-variant">
+<button class="flex-1 bg-surface-container-highest text-on-surface py-2 rounded font-label-md hover:bg-outline-variant transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="publish">publish</span>
+                                Publish
+                            </button>
+<button class="flex-1 border border-outline-variant text-on-surface-variant py-2 rounded font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+                                Edit
+                            </button>
+</div>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="bento-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-500" data-alt="A high-contrast black and white photograph of an empty industrial warehouse space after a party. Streaks of light from a single source create dramatic shadows on the polished concrete floor. The image evokes a sense of nostalgia and the aftermath of a powerful musical experience, adhering to a strict minimalist and dark aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzCH6mYsrjykXW4fXaN2BrjyyLRBZ0lDFSoJcp1SfZkmoe732VomjL_CCFeh-L4eAiv4spHDc3hjUi70RUTi5wHD7eVTuoAmi0N1d_xPn_Puu2gF9h_9-SCYV_AlrFJcPM82_yDnazUURq3pUDBN2y92oEz6vQru9MgsracslmjeCMEDMUGN4kkIdLERjUWEu9rnW3aDxk2Ih0t8xssnR2Y_xY4Ui56u6OO-m9gE3qV_o7MdKKSgacvLWfzJ4zl4Kw8wTyEAXckZt2"/>
+<div class="absolute top-sm right-sm">
+<span class="bg-outline-variant text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm uppercase tracking-widest">Ended</span>
+</div>
+</div>
+<div class="p-md flex-1 flex flex-col">
+<div class="mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Warehouse Project #009</h3>
+<div class="flex items-center text-on-surface-variant font-label-md mb-md">
+<span class="material-symbols-outlined text-[16px] mr-xs" data-icon="calendar_today">calendar_today</span>
+                                Aug 30, 2024 • 12:00 AM
+                            </div>
+</div>
+<div class="grid grid-cols-2 gap-sm mb-lg">
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tickets Sold</p>
+<div class="flex items-end gap-1 text-tertiary">
+<span class="font-headline-sm text-headline-sm">1,200</span>
+<span class="font-label-md text-label-md opacity-70 mb-1">/ 1,200</span>
+</div>
+</div>
+<div class="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Total Revenue</p>
+<span class="font-headline-sm text-headline-sm text-on-surface">$54,000</span>
+</div>
+</div>
+<div class="mt-auto flex gap-xs pt-md border-t border-outline-variant">
+<button class="flex-1 bg-surface-container-highest text-on-surface py-2 rounded font-label-md hover:bg-outline-variant transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="summarize">summarize</span>
+                                Report
+                            </button>
+<button class="flex-1 border border-outline-variant text-on-surface-variant py-2 rounded font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="group">group</span>
+                                Attendees
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="flex justify-between items-center px-md py-md border-t border-outline-variant bg-surface-container-lowest w-full">
+<div class="font-label-md text-label-md text-on-surface-variant">
+                © 2024 Ravepass. All rights reserved.
+            </div>
+<div class="flex gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Terms</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for button active states
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+            searchInput.parentElement.classList.add('transition-transform');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+    </script>
+</body></html>

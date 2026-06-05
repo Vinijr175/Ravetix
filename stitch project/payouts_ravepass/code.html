@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payouts &amp; Financials | Ravepass</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#d0bcff",
+                    "tertiary-fixed-dim": "#cebdff",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#6d3bd7",
+                    "surface-variant": "#353437",
+                    "on-error": "#690005",
+                    "surface-tint": "#d0bcff",
+                    "on-primary-fixed": "#23005c",
+                    "on-secondary-fixed": "#1a1c1c",
+                    "on-primary": "#3c0091",
+                    "surface-dim": "#131315",
+                    "error": "#ffb4ab",
+                    "surface-bright": "#39393b",
+                    "on-background": "#e5e1e4",
+                    "primary-fixed": "#e9ddff",
+                    "error-container": "#93000a",
+                    "primary-fixed-dim": "#d0bcff",
+                    "outline-variant": "#494454",
+                    "tertiary-fixed": "#e8ddff",
+                    "surface-container": "#201f22",
+                    "tertiary": "#cebdff",
+                    "inverse-surface": "#e5e1e4",
+                    "on-tertiary-fixed": "#21005e",
+                    "on-secondary-fixed-variant": "#454747",
+                    "outline": "#958ea0",
+                    "surface-container-highest": "#353437",
+                    "background": "#131315",
+                    "on-primary-container": "#340080",
+                    "inverse-on-surface": "#313032",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "surface": "#131315",
+                    "on-secondary-container": "#b4b5b5",
+                    "on-tertiary-container": "#31057e",
+                    "primary-container": "#a078ff",
+                    "surface-container-low": "#1c1b1d",
+                    "surface-container-lowest": "#0e0e10",
+                    "secondary-fixed": "#e2e2e2",
+                    "secondary-container": "#454747",
+                    "tertiary-container": "#9b7fed",
+                    "on-tertiary-fixed-variant": "#4f319c",
+                    "on-secondary": "#2f3131",
+                    "on-surface-variant": "#cbc3d7",
+                    "on-surface": "#e5e1e4",
+                    "surface-container-high": "#2a2a2c",
+                    "on-primary-fixed-variant": "#5516be",
+                    "secondary": "#c6c6c7",
+                    "on-tertiary": "#381385"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "max-width": "1200px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "margin": "32px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Hanken Grotesk"],
+                    "body-sm": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-sm": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-xl-mobile": ["Hanken Grotesk"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Hanken Grotesk"],
+                    "headline-xl": ["Hanken Grotesk"],
+                    "headline-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #131315;
+            color: #e5e1e4;
+            -webkit-font-smoothing: antialiased;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary selection:text-on-primary">
+<!-- SideNavBar Shell -->
+<aside class="flex flex-col h-screen fixed left-0 top-0 h-full w-64 border-r border-outline-variant bg-surface dark:bg-surface">
+<div class="px-md py-lg">
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">Ravepass</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Organizer Portal</p>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center px-md py-sm transition-colors duration-200 cursor-pointer active:opacity-80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Overview</span>
+</a>
+<a class="flex items-center px-md py-sm transition-colors duration-200 cursor-pointer active:opacity-80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="event">event</span>
+<span class="font-body-md text-body-md">Events</span>
+</a>
+<a class="flex items-center px-md py-sm transition-colors duration-200 cursor-pointer active:opacity-80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">Analytics</span>
+</a>
+<a class="flex items-center px-md py-sm transition-colors duration-200 cursor-pointer active:opacity-80 hover:bg-surface-container-high text-primary font-bold border-r-2 border-primary bg-surface-container-high" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="payments">payments</span>
+<span class="font-body-md text-body-md">Payouts</span>
+</a>
+<a class="flex items-center px-md py-sm transition-colors duration-200 cursor-pointer active:opacity-80 hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-md mt-auto">
+<div class="flex items-center gap-sm p-sm rounded-lg bg-surface-container-low">
+<img alt="Organizer Profile" class="w-8 h-8 rounded-full bg-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4OS_np--yxYl4cduLrHD9jteuj7P821MWQ4grdFyfWojfkz3jSKxBq_dcH-1FN7BcV1GYiHY3aPGIZK2LojTLRNXy0G_futEo1mWTWQw4ZCuFp5NTtV3j5Ds36aZCS_A4rx_OrBQKf_rxDDE5yZYZWI1hoLWRW-QKdFavFBPxwKgxEGYsZNzk_-m9wvPoS2iE6M81BJNhHXCfx6TQnmaBGd4FqBsQNRAE44sCQ5mCodlz2wfbOHoTa2hud7y3sm3OY9sF3ZralOwj"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-on-surface truncate">Eko Nights Ltd</p>
+<p class="text-[10px] text-on-surface-variant">Verified Organizer</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar Shell -->
+<header class="flex items-center justify-between px-md w-full h-16 border-b border-outline-variant bg-surface dark:bg-surface sticky top-0 z-50">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg py-2 pl-10 pr-4 font-body-sm text-on-surface focus:outline-none focus:ring-1 focus:ring-primary transition-all" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors cursor-pointer">help</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<button class="px-md py-2 bg-primary text-on-primary font-label-md rounded-lg active:opacity-80 transition-all">Request Payout</button>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-md lg:p-lg space-y-gutter max-w-7xl mx-auto w-full">
+<header>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Payouts &amp; Financials</h2>
+<p class="font-body-md text-on-surface-variant">Manage your earnings, view history, and update payment methods.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Available Balance Card -->
+<div class="md:col-span-2 bg-surface-container-low border border-outline-variant p-md lg:p-lg rounded-xl flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-primary/5 rounded-full blur-3xl transition-transform group-hover:scale-125"></div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Available Balance</p>
+<h3 class="font-headline-xl text-headline-xl text-primary mt-sm">₦1,240,500<span class="text-headline-md opacity-50">.00</span></h3>
+</div>
+<div class="mt-lg flex items-center gap-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant">Pending Clearance</span>
+<span class="font-headline-sm text-on-surface">₦145,000.00</span>
+</div>
+<div class="w-[1px] h-10 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant">Last Payout</span>
+<span class="font-headline-sm text-on-surface">₦850,000.00</span>
+</div>
+</div>
+</div>
+<!-- Next Scheduled Payout Card -->
+<div class="bg-surface-container-high border border-outline-variant p-md rounded-xl flex flex-col justify-between">
+<div class="space-y-sm">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-tertiary p-2 bg-tertiary/10 rounded-lg" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm px-2 py-1 bg-primary/10 text-primary rounded-full">Automatic</span>
+</div>
+<p class="font-label-md text-on-surface-variant">Next Scheduled Payout</p>
+<h4 class="font-headline-md text-on-surface">October 28, 2024</h4>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant">
+<p class="text-[11px] text-on-surface-variant mb-2 italic text-center">Funds are typically settled within 3-5 business days after processing.</p>
+<button class="w-full py-2 border border-outline text-on-surface font-label-md rounded-lg hover:bg-surface-bright transition-colors">Manage Schedule</button>
+</div>
+</div>
+<!-- Payout History -->
+<div class="md:col-span-2 bg-surface-container border border-outline-variant rounded-xl overflow-hidden">
+<div class="p-md flex items-center justify-between border-b border-outline-variant">
+<h4 class="font-headline-sm text-on-surface">Payout History</h4>
+<button class="flex items-center gap-xs text-primary font-label-md hover:underline">
+                            View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="divide-y divide-outline-variant overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-high">
+<tr>
+<th class="px-md py-sm font-label-md text-on-surface-variant">Reference</th>
+<th class="px-md py-sm font-label-md text-on-surface-variant">Date</th>
+<th class="px-md py-sm font-label-md text-on-surface-variant">Amount</th>
+<th class="px-md py-sm font-label-md text-on-surface-variant text-right">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-md font-body-sm text-on-surface">RP-7729-PAY</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">Oct 14, 2024</td>
+<td class="px-md py-md font-body-md text-on-surface">₦850,000.00</td>
+<td class="px-md py-md text-right">
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-900/30 text-green-400 text-[10px] font-bold uppercase rounded">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-md font-body-sm text-on-surface">RP-6612-PAY</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">Oct 01, 2024</td>
+<td class="px-md py-md font-body-md text-on-surface">₦1,120,450.00</td>
+<td class="px-md py-md text-right">
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-900/30 text-green-400 text-[10px] font-bold uppercase rounded">Completed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-md py-md font-body-sm text-on-surface">RP-5501-PAY</td>
+<td class="px-md py-md font-body-sm text-on-surface-variant">Sep 15, 2024</td>
+<td class="px-md py-md font-body-md text-on-surface">₦940,000.00</td>
+<td class="px-md py-md text-right">
+<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-900/30 text-green-400 text-[10px] font-bold uppercase rounded">Completed</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bank Account Settings Section -->
+<div class="bg-surface-container border border-outline-variant p-md rounded-xl space-y-md">
+<h4 class="font-headline-sm text-on-surface">Bank Settings</h4>
+<p class="font-body-sm text-on-surface-variant">Manage where your funds are deposited.</p>
+<div class="p-sm bg-surface-container-lowest border border-outline-variant rounded-lg flex items-center gap-md">
+<div class="w-12 h-12 flex items-center justify-center bg-on-surface-variant/10 rounded font-bold text-on-surface-variant">GTB</div>
+<div class="flex-1 overflow-hidden">
+<p class="font-label-md text-on-surface">Guaranty Trust Bank</p>
+<p class="text-sm font-mono text-on-surface-variant">****6782</p>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error" data-icon="delete">delete</button>
+</div>
+<div class="pt-sm">
+<label class="block font-label-sm text-on-surface-variant mb-2">ADD NEW ACCOUNT</label>
+<div class="space-y-sm">
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant">Select Bank</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded p-2 text-on-surface font-body-sm focus:ring-1 focus:ring-primary focus:outline-none appearance-none">
+<option>Guaranty Trust Bank</option>
+<option>Access Bank</option>
+<option>Zenith Bank</option>
+<option>Kuda MFB</option>
+<option>Standard Chartered</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="font-label-sm text-on-surface-variant">Account Number</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded p-2 text-on-surface font-body-sm focus:ring-1 focus:ring-primary focus:outline-none" placeholder="0123456789" type="text"/>
+</div>
+<button class="w-full py-2 bg-primary text-on-primary font-label-md rounded-lg mt-md">Link Bank Account</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Verification Status Banner -->
+<div class="bg-primary/10 border border-primary/20 p-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="verified_user" data-weight="fill">verified_user</span>
+<div>
+<p class="font-label-md text-on-surface">KYC Tier 2 Verified</p>
+<p class="text-sm text-on-surface-variant">Your payout limit is currently ₦5,000,000 per transaction.</p>
+</div>
+</div>
+<button class="px-md py-2 border border-primary text-primary font-label-md rounded-lg hover:bg-primary/5">Upgrade Limit</button>
+</div>
+</div>
+<!-- Footer Shell -->
+<footer class="mt-auto border-t border-outline-variant bg-surface-container-lowest dark:bg-surface-container-lowest py-md px-md w-full flex justify-between items-center">
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 Ravepass. All rights reserved.</p>
+<div class="flex gap-md">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Terms</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary underline transition-all" href="#">Support</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for balance hover
+        const balanceCard = document.querySelector('.bg-surface-container-low');
+        balanceCard.addEventListener('mousemove', (e) => {
+            const { left, top, width, height } = balanceCard.getBoundingClientRect();
+            const x = ((e.clientX - left) / width) * 100;
+            const y = ((e.clientY - top) / height) * 100;
+            const glow = balanceCard.querySelector('.bg-primary\\/5');
+            glow.style.transform = `translate(${x - 50}px, ${y - 50}px)`;
+        });
+    </script>
+</body></html>

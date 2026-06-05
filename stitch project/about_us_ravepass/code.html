@@ -1,0 +1,291 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About Us | ravepass</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Hanken Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e2e2e2",
+                      "on-surface-variant": "#494454",
+                      "on-secondary-container": "#646464",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "tertiary-fixed-dim": "#ffb869",
+                      "error-container": "#ffdad6",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f0f1f1",
+                      "on-primary-fixed-variant": "#5516be",
+                      "surface-dim": "#dadada",
+                      "on-error-container": "#93000a",
+                      "on-primary-fixed": "#23005c",
+                      "surface-tint": "#6d3bd7",
+                      "tertiary": "#855000",
+                      "inverse-primary": "#d0bcff",
+                      "primary-container": "#8455ef",
+                      "on-primary": "#ffffff",
+                      "secondary": "#5e5e5e",
+                      "outline": "#7b7486",
+                      "error": "#ba1a1a",
+                      "secondary-fixed-dim": "#c6c6c6",
+                      "secondary-container": "#e2e2e2",
+                      "on-surface": "#1a1c1c",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed": "#e9ddff",
+                      "text-muted": "#666666",
+                      "surface-container": "#eeeeee",
+                      "surface-bright": "#f9f9f9",
+                      "surface-container-low": "#f3f3f4",
+                      "tertiary-container": "#a76500",
+                      "on-secondary-fixed-variant": "#474747",
+                      "on-tertiary-container": "#fffbff",
+                      "primary": "#6b38d4",
+                      "surface": "#f9f9f9",
+                      "outline-variant": "#cbc3d7",
+                      "inverse-surface": "#2f3131",
+                      "primary-fixed-dim": "#d0bcff",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-tertiary-fixed-variant": "#673d00",
+                      "on-tertiary-fixed": "#2c1700",
+                      "background": "#f9f9f9",
+                      "on-primary-container": "#fffbff",
+                      "border-default": "#000000",
+                      "tertiary-fixed": "#ffdcbb",
+                      "on-secondary-fixed": "#1b1b1b",
+                      "on-background": "#1a1c1c",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-subtle": "#F2F2F2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px",
+                      "base": "8px",
+                      "container-max": "1200px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Hanken Grotesk"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "button": ["Hanken Grotesk"],
+                      "headline-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "headline-xl": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Hanken Grotesk"],
+                      "headline-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "button": ["14px", {"lineHeight": "1", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="w-full top-0 sticky bg-surface border-b border-default z-50">
+<div class="flex justify-between items-center px-gutter py-4 max-w-container-max mx-auto">
+<div class="flex items-center gap-12">
+<a class="font-headline-md text-headline-md font-black tracking-tighter text-on-surface" href="#">ravepass</a>
+<div class="hidden md:flex gap-8">
+<a class="font-body-md text-body-md text-on-surface dark:text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Discover</a>
+<a class="font-body-md text-body-md text-on-surface dark:text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Host an Event</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="font-button text-button text-primary hover:text-primary transition-colors cursor-pointer active:scale-95">Sign In</button>
+<button class="font-button text-button bg-primary text-on-primary px-6 py-2.5 rounded-none border-2 border-default hover:bg-opacity-90 transition-all cursor-pointer active:scale-95 uppercase">Sign Up</button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-gutter mb-24">
+<!-- Hero Section: The Narrative Anchor -->
+<header class="mt-24 mb-32 max-w-3xl">
+<h1 class="font-headline-xl text-headline-xl mb-8">We believe access to live experiences should be effortless.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                ravepass was founded on a simple realization: the tools meant to connect us to culture were actually getting in the way. We’re stripping back the noise to build a platform that prioritizes the event, not the transaction.
+            </p>
+</header>
+<!-- Story Section: Brutalist Text Block -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-32" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<div class="md:col-span-5">
+<h2 class="font-headline-lg text-headline-lg sticky top-32">Our Story</h2>
+</div>
+<div class="md:col-span-7 border-l-2 border-default pl-8 md:pl-16 flex flex-col gap-12">
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-primary">2022 — THE SPARK</span>
+<p class="font-body-md text-body-md">In an era of dynamic pricing and hidden fees, we saw a gap. Smaller venues and independent promoters were struggling with complex legacy systems, while fans were tired of the "pay-to-play" nature of modern ticketing.</p>
+</div>
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-primary">2023 — THE ARCHITECTURE</span>
+<p class="font-body-md text-body-md">We spent a year in the field, talking to floor managers, DJs, and regular attendees. The feedback was unanimous: "Make it disappear." We designed ravepass to be invisible—a fast, secure, and starkly honest layer between you and the dancefloor.</p>
+</div>
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-primary">PRESENT — THE MISSION</span>
+<p class="font-body-md text-body-md">Today, ravepass powers thousands of events monthly. We remain a small, dedicated team of engineers and event lovers obsessed with the friction-free exchange of digital keys to physical spaces.</p>
+</div>
+</div>
+</section>
+<!-- Visual Intermission -->
+<section class="mb-32" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<div class="w-full aspect-[21/9] border-2 border-default bg-surface-container-high overflow-hidden">
+<img alt="Minimalist event crowd" class="w-full h-full object-cover grayscale contrast-125" data-alt="A wide-angle landscape shot of a crowded event venue captured in a stark, high-contrast monochrome style. The lighting is dramatic, with sharp highlights and deep blacks typical of a brutalist aesthetic. The focus is on the geometric shapes formed by the silhouetted crowd against a minimalist, bright white stage light. The mood is intense, modern, and clean." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuSY834SGIM5ND-uvY_bImz51wo_aq0bcby7IcRjIUHEGusjcrGl84lg24t-HjJz1KZxnpRghXYjQTsGrp29a_JYdwtsli0CaAh4y_85zOTQoUd_Qz9sBIcjcFuUdZnS7xqt8Djd6jWOzqoQW2SI8Tgjn8owXfpfMeiXU_QCyqFgzdWmXyEDoO_1tYzw8VJ_pagRFdfG6tubrsZNuHNNV6zOC9qymsUfuC8SP0mJO5WzOZ0wCvpidH2udo9cK8kVNO7LDtD2uwhz9n">
+</div>
+</section>
+<!-- Mission Statement: Centered Focus -->
+<section class="mb-32 py-24 border-y-2 border-default flex flex-col items-center text-center" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<span class="font-label-caps text-label-caps mb-6 text-on-surface-variant">MISSION STATEMENT</span>
+<blockquote class="font-headline-xl text-headline-xl max-w-4xl italic">
+                "To eliminate every barrier between human curiosity and shared experience."
+            </blockquote>
+</section>
+<!-- Values: Bento Grid Layout -->
+<section class="mb-32" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<h2 class="font-headline-lg text-headline-lg mb-12">How we work</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Value 1 -->
+<div class="border-2 border-default p-8 flex flex-col gap-12 group hover:bg-primary transition-colors duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl group-hover:text-on-primary">visibility_off</span>
+<span class="font-label-caps text-label-caps group-hover:text-on-primary">01</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-on-primary">Radical Clarity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-primary">No dark patterns. No hidden fees. Every interaction on ravepass is designed for immediate understanding.</p>
+</div>
+</div>
+<!-- Value 2 -->
+<div class="border-2 border-default p-8 flex flex-col gap-12 group hover:bg-primary transition-colors duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl group-hover:text-on-primary">speed</span>
+<span class="font-label-caps text-label-caps group-hover:text-on-primary">02</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-on-primary">Purposeful Speed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-primary">Checkout in three clicks. Gate scans in under a second. We value your time above our metrics.</p>
+</div>
+</div>
+<!-- Value 3 -->
+<div class="border-2 border-default p-8 flex flex-col gap-12 group hover:bg-primary transition-colors duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-4xl group-hover:text-on-primary">architecture</span>
+<span class="font-label-caps text-label-caps group-hover:text-on-primary">03</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-on-primary">Brutal Sincerity</h3>
+<p class="font-body-md text-body-md text-on-surface-variant group-hover:text-on-primary">We build tools that work reliably under pressure. No fluff, just robust engineering.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="mb-32" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-8">
+<h2 class="font-headline-lg text-headline-lg">The Founders</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">A small team of decentralization advocates, event promoters, and design purists.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="group">
+<div class="aspect-square border-2 border-default bg-surface-container mb-6 overflow-hidden">
+<img alt="Founder 1" class="w-full h-full object-cover grayscale transition-transform duration-500 group-hover:scale-105" data-alt="A minimalist professional portrait of a male founder with a clean-shaven face and modern haircut. He is wearing a simple black turtleneck against a stark white background. The lighting is high-key with soft shadows, maintaining a clean, brutalist aesthetic. The image is monochrome with high contrast, emphasizing sharp edges and a professional, tech-forward mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWN9lQ1TkLgr7DrWZdAZHBPl3AIdOEXWebrkKRa0epqajuY4R8Y1vIiesnhjW9GzMCRoOftirzCopeej94DvJKIe5iyMPwTgO6-9MbTX10xYz8ItL2dEJ2Y_yDGf9qUgJJAWRkmZuk7nxoZmwt4WkFBgJRUV_D_cjWwAGu-zxMfzfjy6CZEHB9deZ5To6GJwXTNoAwOxrBHxh7Ojsn17BWn3W7CU-AF_CrdoOK8h0I6_D3WKcE1yZ4y492x3w7ii0iqKc56oFtJgOh">
+</div>
+<h4 class="font-headline-md text-headline-md">Marcus Thorne</h4>
+<p class="font-label-caps text-label-caps text-primary mb-4">ENGINEERING</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Former infrastructure lead specializing in low-latency transaction systems.</p>
+</div>
+<div class="group">
+<div class="aspect-square border-2 border-default bg-surface-container mb-6 overflow-hidden">
+<img alt="Founder 2" class="w-full h-full object-cover grayscale transition-transform duration-500 group-hover:scale-105" data-alt="A minimalist professional portrait of a female founder with a sharp bob haircut. She is wearing a structured gray blazer against a solid light gray background. The lighting is bright and direct, creating a contemporary light-mode look. The photo is high-contrast black and white, reflecting a clean and sophisticated brutalist design language." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe2c93nSjFzPkYehMjQ_HFtx3h6sODFby_86G0XXhpW8zoHlioXjxd02mb6fEIaptJXYMY8W4ZYb1PcgY5VctzyiPeri1e3fp0W7dSARffXTBSDV2cIdGhTOtv1_rbe8B5oaFPmIYkurKUeOBFp6GQUBlh6fKO9QEqrf2QTuxkrwpcivzHBsvRs_BBzEtRIaFESLNgfFCR3EtkHIfRz7Lo33TFoxSnabjncLBstQ2brPjHoclsKkFH2kMybH_dwcFz8-qPOmCvtGQX">
+</div>
+<h4 class="font-headline-md text-headline-md">Elena Voss</h4>
+<p class="font-label-caps text-label-caps text-primary mb-4">PRODUCT DESIGN</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Award-winning minimalist designer focused on cognitive-load reduction.</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-primary p-12 md:p-24 text-on-primary text-center flex flex-col items-center border-2 border-default" style="opacity: 1; transform: translateY(0px); transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+<h2 class="font-headline-xl text-headline-xl mb-8">Ready to host something real?</h2>
+<p class="font-body-lg text-body-lg mb-12 max-w-xl">Join the community of promoters choosing clarity over complexity. Setting up your first event takes less than five minutes.</p>
+<div class="flex flex-col md:flex-row gap-6">
+<button class="font-button text-button bg-on-primary text-primary px-12 py-4 border-2 border-default hover:bg-surface-subtle transition-all uppercase">Get Started</button>
+<button class="font-button text-button bg-transparent text-on-primary px-12 py-4 border-2 border-on-primary hover:bg-on-primary hover:text-primary transition-all uppercase">View Pricing</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-16 border-t border-default bg-surface">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 max-w-container-max mx-auto gap-8">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md font-black text-on-surface">ravepass</span>
+<p class="font-body-md text-body-md text-text-muted">© 2026 ravepass. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Terms</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Privacy</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Contact</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-text-muted hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal for brutalist blocks
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = "0";
+            section.style.transform = "translateY(20px)";
+            section.style.transition = "all 0.6s cubic-bezier(0.16, 1, 0.3, 1)";
+            observer.observe(section);
+        });
+    </script>
+
+
+</body></html>

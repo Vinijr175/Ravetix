@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RAVEPASS - Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-error-container": "#93000a",
+                "inverse-primary": "#d0bcff",
+                "on-secondary": "#ffffff",
+                "on-surface": "#1a1c1c",
+                "secondary-container": "#e2e2e2",
+                "tertiary-fixed-dim": "#ffb869",
+                "on-secondary-fixed": "#1b1b1b",
+                "inverse-on-surface": "#f0f1f1",
+                "on-primary-fixed": "#23005c",
+                "secondary-fixed-dim": "#c6c6c6",
+                "surface": "#f9f9f9",
+                "tertiary-fixed": "#ffdcbb",
+                "surface-container-highest": "#e2e2e2",
+                "on-tertiary-container": "#fffbff",
+                "on-secondary-fixed-variant": "#474747",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#eeeeee",
+                "primary-container": "#8455ef",
+                "on-primary-fixed-variant": "#5516be",
+                "on-error": "#ffffff",
+                "outline": "#7b7486",
+                "surface-container-low": "#f3f3f4",
+                "surface-container-high": "#e8e8e8",
+                "on-tertiary-fixed": "#2c1700",
+                "surface-bright": "#f9f9f9",
+                "text-muted": "#666666",
+                "on-tertiary-fixed-variant": "#673d00",
+                "secondary-fixed": "#e2e2e2",
+                "inverse-surface": "#2f3131",
+                "secondary": "#5e5e5e",
+                "on-tertiary": "#ffffff",
+                "primary-fixed-dim": "#d0bcff",
+                "tertiary": "#855000",
+                "border-default": "#000000",
+                "outline-variant": "#cbc3d7",
+                "surface-variant": "#e2e2e2",
+                "surface-subtle": "#F2F2F2",
+                "on-primary-container": "#fffbff",
+                "error-container": "#ffdad6",
+                "tertiary-container": "#a76500",
+                "on-secondary-container": "#646464",
+                "surface-tint": "#6d3bd7",
+                "background": "#f9f9f9",
+                "on-surface-variant": "#494454",
+                "on-primary": "#ffffff",
+                "primary-fixed": "#e9ddff",
+                "primary": "#6b38d4",
+                "on-background": "#1a1c1c",
+                "surface-dim": "#dadada",
+                "error": "#ba1a1a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin-desktop": "40px",
+                "container-max": "1200px",
+                "base": "8px",
+                "gutter": "24px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "headline-xl": [
+                        "Hanken Grotesk"
+                ],
+                "headline-lg": [
+                        "Hanken Grotesk"
+                ],
+                "body-md": [
+                        "Hanken Grotesk"
+                ],
+                "body-lg": [
+                        "Hanken Grotesk"
+                ],
+                "button": [
+                        "Hanken Grotesk"
+                ],
+                "headline-md": [
+                        "Hanken Grotesk"
+                ],
+                "headline-lg-mobile": [
+                        "Hanken Grotesk"
+                ],
+                "label-caps": [
+                        "Hanken Grotesk"
+                ]
+        },
+        "fontSize": {
+                "headline-xl": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "button": [
+                        "14px",
+                        {
+                                "lineHeight": "1",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "20px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-caps": [
+                        "12px",
+                        {
+                                "lineHeight": "1",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Hanken Grotesk', sans-serif;
+  }
+  .input-field {
+    border: 1px solid #000;
+    transition: all 0.2s ease-in-out;
+  }
+  .input-field:focus {
+    border-width: 2px;
+    outline: none;
+  }
+  .checkbox-custom {
+    appearance: none;
+    background-color: transparent;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #000;
+    display: grid;
+    place-content: center;
+  }
+  .checkbox-custom::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background-color: #000;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+  }
+  .checkbox-custom:checked::before {
+    transform: scale(1);
+  }
+  .solid-button {
+    background-color: #8B5CF6; /* Primary Purple */
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .solid-button:hover {
+    background-color: #6b38d4;
+  }
+  .outline-button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .outline-button:hover {
+    background-color: #f9f9f9;
+  }
+</style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col justify-between selection:bg-primary selection:text-white">
+<!-- Suppressing TopNavBar and BottomNavBar for transactional flow -->
+<main class="flex-grow flex items-center justify-center p-margin-mobile md:p-margin-desktop w-full max-w-container-max mx-auto">
+<div class="w-full max-w-[1000px] flex flex-col lg:flex-row border border-border-default bg-surface-container-lowest overflow-hidden">
+<!-- Visual Side (Split Screen Pattern) -->
+<div class="hidden lg:block lg:w-1/2 relative bg-surface-container-highest border-r border-border-default">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A massive, high-energy crowd at a modern electronic music festival. The scene is shot from the DJ booth perspective, looking out over a sea of raised hands. The lighting is dominated by stark, high-contrast strobe effects cutting through minimal atmospheric smoke. The color palette leans heavily into deep blacks and harsh, blinding whites, creating a raw, brutalist aesthetic consistent with a minimalist design system. The energy is intense and immediate, capturing the peak moment of a rave." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBf4vINXaj90pPZHfoKuy3Ax3lFePt2qDCFDMVEa5sWx1yJFrkZOJs8ZE6XdRSWRDt9VmOWUv0BEopyvUsY_q4tlt1rxSw26oAWsB-Pn6AAZv6h6GXrJYkdX7n3DjBM9tALvGx2yX-OSlF_OuyEXy3UWJj5fLRD5x6iRGALtaFQjGtTUYX_Bu-YkrDPrMdz4IildCzqchRdX1AHESvJnjgHB66JHXcSCgtIGyeL_VPANW-IZDMR7Kp9wY67W8VIzCB7FkAyhawz5Gk8');"></div>
+<div class="absolute inset-0 bg-black/30 mix-blend-multiply"></div>
+<div class="absolute bottom-margin-desktop left-margin-desktop">
+<h1 class="font-headline-xl text-headline-xl text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+            FEEL<br/>THE<br/>BASS
+          </h1>
+</div>
+</div>
+<!-- Form Side -->
+<div class="w-full lg:w-1/2 p-8 md:p-12 flex flex-col justify-center">
+<div class="mb-10">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Join the Rave</h2>
+<p class="font-body-md text-body-md text-text-muted">Create your account to access exclusive tickets and events.</p>
+</div>
+<div class="flex flex-col gap-4 mb-8">
+<button class="outline-button font-button text-button w-full py-4 flex items-center justify-center gap-3 transition-colors duration-200">
+<img alt="Google Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida/AP1WRLvqapfF1a4-4kpB0MB0DGdby3wNV9eAz0vw6CCKojq5H6YU1NDrIvryfNhO-noPZ-bZmalm2HS5oWbgoBKgv_Zw7FHW6fJZxP3CtUuJR2QGO7m8S0q8lflc5L3_gw4QCNLlbj_P_DjtZKG6erd5X51NnQz7ocqgjX-hXv_cPgoVhG_k1TCJBo7o3i11D4py-tpHM4_N5W54yrrGESEtPqp4oNV-k0xckqlkAlACPAIf9dvZHQ00uYoq7X0"/>
+            Continue with Google
+          </button>
+<button class="outline-button font-button text-button w-full py-4 flex items-center justify-center gap-3 transition-colors duration-200">
+<img alt="Apple Logo" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida/AP1WRLsH9uPW2ty0C_KooI9Z7pU0VXCsI091-5Ab27dEQ3bRT6X9YIXrPi8Py3ZVCzi6GYuaSQu0TTIDlGiFOLngg4k0hErX794moOo_XN3eVwceckwiZTfH6yqyXapbB04OhyIDaZyI9L91mY6YDIIDgJRBeTIClbFZHtBfObhuDKyNq4dTmgEDsMZRcayalkp52PhxmTzg_L3HFDrIl0dqGwg62huO4ZsePoAjoS3EkkLopRJxUMh-OIuHo4hK"/>
+             Continue with Apple
+          </button>
+</div>
+<div class="flex items-center mb-8">
+<div class="flex-grow h-px bg-surface-variant"></div>
+<span class="px-4 font-label-caps text-label-caps text-text-muted">OR REGISTER WITH EMAIL</span>
+<div class="flex-grow h-px bg-surface-variant"></div>
+</div>
+<form action="#" class="flex flex-col gap-6" method="POST">
+<div>
+<label class="block font-button text-button text-on-surface mb-2" for="fullName">FULL NAME</label>
+<input class="input-field w-full px-4 py-3 bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-text-muted" id="fullName" name="fullName" placeholder="Jane Doe" required="" type="text"/>
+</div>
+<div>
+<label class="block font-button text-button text-on-surface mb-2" for="email">EMAIL ADDRESS</label>
+<input class="input-field w-full px-4 py-3 bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-text-muted" id="email" name="email" placeholder="jane@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="block font-button text-button text-on-surface mb-2" for="password">PASSWORD</label>
+<input class="input-field w-full px-4 py-3 bg-surface-container-lowest font-body-md text-body-md text-on-surface placeholder:text-text-muted" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<div class="flex items-start gap-3 mt-2">
+<input class="checkbox-custom mt-1 cursor-pointer" id="terms" name="terms" required="" type="checkbox"/>
+<label class="font-body-md text-body-md text-text-muted text-sm leading-tight cursor-pointer" for="terms">
+              By creating an account, you agree to our <a class="text-on-surface underline hover:text-primary transition-colors" href="#">Terms of Service</a> and <a class="text-on-surface underline hover:text-primary transition-colors" href="#">Privacy Policy</a>.
+            </label>
+</div>
+<button class="solid-button font-button text-button w-full py-4 mt-4 transition-colors duration-200" type="submit">
+            CREATE ACCOUNT
+          </button>
+</form>
+<p class="mt-8 text-center font-body-md text-body-md text-text-muted text-sm">
+          Already have an account? <a class="text-on-surface font-semibold underline hover:text-primary transition-colors" href="#">Log in</a>
+</p>
+</div>
+</div>
+</main>
+<footer class="w-full border-t-2 border-default dark:border-outline-variant bg-surface dark:bg-on-surface">
+<div class="max-w-container-max mx-auto px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-start gap-gutter">
+<div class="text-headline-md font-headline-md font-black text-on-surface dark:text-surface">
+        RAVEPASS
+      </div>
+<div class="font-label-caps text-label-caps uppercase tracking-widest text-text-muted dark:text-surface-variant">
+        © 2026 RAVEPASS. ALL RIGHTS RESERVED.
+      </div>
+<div class="flex flex-col md:flex-row gap-4 font-label-caps text-label-caps uppercase tracking-widest">
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary" href="#">Terms of Service</a>
+<a class="text-text-muted dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>
