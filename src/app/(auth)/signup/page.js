@@ -12,13 +12,20 @@ export default function SignupPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [terms, setTerms] = useState(false);
+  const [isOrganizer, setIsOrganizer] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!name || !email || !terms) return;
     
-    loginUser(email);
-    router.push('/dashboard');
+    const role = isOrganizer ? 'organizer' : 'attendee';
+    loginUser(email, role, name);
+    
+    if (role === 'organizer') {
+      router.push('/dashboard');
+    } else {
+      router.push('/discover');
+    }
   };
 
   return (
@@ -110,6 +117,27 @@ export default function SignupPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+              </div>
+              <div className="flex items-start gap-3 mt-2">
+                <label className="flex items-center gap-3 cursor-pointer select-none w-full">
+                  <input 
+                    type="checkbox"
+                    checked={isOrganizer}
+                    onChange={(e) => setIsOrganizer(e.target.checked)}
+                    className="hidden"
+                  />
+                  <div className={`w-5 h-5 border-2 border-default flex-shrink-0 flex items-center justify-center transition-colors ${
+                    isOrganizer ? 'bg-primary border-primary' : 'bg-white'
+                  }`}>
+                    {isOrganizer && (
+                      <span className="material-symbols-outlined text-xs font-bold text-white">check</span>
+                    )}
+                  </div>
+                  <div>
+                    <span className="font-button text-sm text-on-surface font-bold">I am an Event Organizer</span>
+                    <p className="font-body-sm text-xs text-text-muted mt-0.5">Gives access to create and manage events from the Organizer Dashboard.</p>
+                  </div>
+                </label>
               </div>
               <div className="flex items-start gap-3 mt-2">
                 <label className="flex items-center gap-3 cursor-pointer select-none">

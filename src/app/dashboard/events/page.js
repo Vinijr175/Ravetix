@@ -1,175 +1,152 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from '@/context/AppContext';
+import { eventService } from '@/services/eventService';
+
+const statusColors = {
+  live: 'bg-green-100 text-green-800 border-green-800',
+  draft: 'bg-yellow-100 text-yellow-800 border-yellow-800',
+  ended: 'bg-gray-100 text-gray-600 border-gray-600',
+  cancelled: 'bg-red-100 text-red-700 border-red-700',
+  published: 'bg-green-100 text-green-800 border-green-800',
+};
 
 export default function DashboardEventsPage() {
-  const { events, toggleLike, setCheckout } = useApp();
-  const [statusFilter, setStatusFilter] = useState("All Statuses");
-  const [categoryFilter, setCategoryFilter] = useState("All Categories");
-  const [dateFilter, setDateFilter] = useState("");
+  const { user, events } = useApp();
+  const [myEvents, setMyEvents] = useState([]);
+  const [filter, setFilter] = useState('all');
 
-  // Cycle event status for quick mock editing
-  const [liveEvents, setLiveEvents] = useState(events);
+  useEffect(() => {
+    // For MVP, show all events (filtered by organizer once backend is live)
+    setMyEvents(events);
+  }, [events]);
 
-  const cycleStatus = (eventId) => {
-    const updated = liveEvents.map(event => {
-      if (event.id === eventId) {
-        const nextStatus = event.status === 'live' ? 'ended' : event.status === 'ended' ? 'draft' : 'live';
-        return { ...event, status: nextStatus };
-      }
-      return event;
-    });
-    setLiveEvents(updated);
-    localStorage.setItem('ravepass_events', JSON.stringify(updated));
-  };
-
-  const filteredEvents = liveEvents.filter(event => {
-    // Status match
-    const statusMatch = statusFilter === "All Statuses" || event.status === statusFilter.toLowerCase();
-    
-    // Category match
-    const categoryMatch = categoryFilter === "All Categories" || event.category === categoryFilter;
-    
-    // Date match (simplistic prefix or check)
-    const dateMatch = dateFilter ? event.date.toLowerCase().includes(dateFilter.toLowerCase()) : true;
-
-    return statusMatch && categoryMatch && dateMatch;
-  });
-
-  const formatCurrency = (val, priceLabel) => {
-    const isUSD = priceLabel && priceLabel.includes('$');
-    return isUSD ? `$${val.toLocaleString()}` : `₦${val.toLocaleString()}`;
-  };
+  const filtered = filter === 'all' ? myEvents : myEvents.filter(e => e.status === filter);
 
   return (
-    <>
+    <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-md">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="font-headline-lg text-headline-lg text-on-surface mb-xs">Manage Events</h2>
-          <p className="font-body-md text-body-md text-on-surface-variant">Create, edit, and track your event performance.</p>
+          <h1 className="font-headline-lg text-2xl uppercase">My Events</h1>
+          <p className="font-body-md text-on-surface-variant mt-1">Manage your events, ticket tiers, and attendees.</p>
         </div>
-        <Link 
+        <Link
           href="/host"
-          className="flex items-center gap-2 bg-primary text-on-primary-container px-md py-sm rounded font-label-md text-label-md hover:opacity-90 transition-all active:scale-95 shadow-lg text-white"
+          className="inline-flex items-center gap-2 bg-primary text-white border border-outline-variant font-label-md px-5 py-2.5 hover:brightness-110 transition-all"
         >
-          <span className="material-symbols-outlined">add</span>
-          CREATE NEW EVENT
+          <span className="material-symbols-outlined text-[18px]">add</span>
+          Create New Event
         </Link>
       </div>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center gap-sm mb-6 bg-surface-container-low p-sm rounded-lg border border-outline-variant">
-        <div className="flex items-center gap-2 px-sm py-xs bg-surface-container-high rounded border border-outline-variant text-on-surface font-label-md">
-          <span className="material-symbols-outlined text-[18px]">filter_list</span>
-          Filter By:
-        </div>
-        <select 
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border outline-none"
-        >
-          <option>All Statuses</option>
-          <option>Live</option>
-          <option>Draft</option>
-          <option>Ended</option>
-        </select>
-        <select 
-          value={categoryFilter}
-          onChange={(e) => setCategoryFilter(e.target.value)}
-          className="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border outline-none"
-        >
-          <option>All Categories</option>
-          <option>Music</option>
-          <option>Workshops</option>
-          <option>Nightlife</option>
-          <option>Art</option>
-        </select>
-        <div className="relative">
-          <input 
-            type="text"
-            placeholder="Search date..."
-            value={dateFilter}
-            onChange={(e) => setDateFilter(e.target.value)}
-            className="bg-surface-container-lowest border-outline-variant text-on-surface rounded font-label-md py-xs px-sm focus:ring-primary border outline-none"
-          />
-        </div>
-        <button 
-          onClick={() => { setStatusFilter("All Statuses"); setCategoryFilter("All Categories"); setDateFilter(""); }}
-          className="ml-auto text-primary font-label-md hover:underline transition-all"
-        >
-          Clear All
-        </button>
+      {/* Filter Tabs */}
+      <div className="flex items-center gap-0 border-2 border-outline-variant bg-surface-container-low w-fit">
+        {['all', 'live', 'draft', 'ended'].map(f => (
+          <button
+            key={f}
+            onClick={() => setFilter(f)}
+            className={`px-5 py-2 font-label-caps text-xs uppercase tracking-widest transition-colors ${
+              filter === f
+                ? 'bg-primary text-white'
+                : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high'
+            }`}
+          >
+            {f}
+          </button>
+        ))}
       </div>
 
-      {/* Events Grid */}
-      {filteredEvents.length === 0 ? (
-        <div className="py-20 text-center border border-dashed border-outline-variant bg-surface-container rounded-xl">
-          <span className="material-symbols-outlined text-on-surface-variant text-[48px] mb-4">search_off</span>
-          <p className="font-body-lg text-body-lg text-on-surface-variant">No matching events found.</p>
+      {/* Events Table */}
+      {filtered.length === 0 ? (
+        <div className="border-2 border-dashed border-outline-variant py-20 text-center">
+          <span className="material-symbols-outlined text-5xl text-on-surface-variant opacity-30 mb-4 block">event_busy</span>
+          <p className="font-body-md text-on-surface-variant">No events found.</p>
+          <Link href="/host" className="mt-4 inline-block font-button text-primary underline uppercase text-sm">Create your first event →</Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
-          {filteredEvents.map(event => (
-            <div key={event.id} className="bento-card bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col group hover:-translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.5)] duration-150">
-              <div className="relative h-48 w-full overflow-hidden">
-                <img 
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                  alt={event.title}
-                  src={event.image}
-                />
-                <div className="absolute top-sm right-sm">
-                  <span className={`px-sm py-xs rounded-full font-label-sm text-label-sm uppercase tracking-widest border text-white ${
-                    event.status === 'live' 
-                      ? 'bg-primary border-primary/20' 
-                      : event.status === 'draft' 
-                        ? 'bg-surface-container-highest text-on-surface-variant border-outline-variant' 
-                        : 'bg-secondary-container text-on-secondary-container border-outline-variant'
-                  }`}>
-                    {event.status}
-                  </span>
+        <div className="border border-outline-variant overflow-hidden">
+          {/* Table Header */}
+          <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3 bg-surface-container-high border-b border-outline-variant">
+            <div className="col-span-4 font-label-caps text-xs uppercase text-on-surface-variant tracking-widest">Event</div>
+            <div className="col-span-2 font-label-caps text-xs uppercase text-on-surface-variant tracking-widest">Date</div>
+            <div className="col-span-2 font-label-caps text-xs uppercase text-on-surface-variant tracking-widest">Tickets Sold</div>
+            <div className="col-span-2 font-label-caps text-xs uppercase text-on-surface-variant tracking-widest">Revenue</div>
+            <div className="col-span-2 font-label-caps text-xs uppercase text-on-surface-variant tracking-widest">Status</div>
+          </div>
+
+          {/* Event Rows */}
+          {filtered.map((event) => (
+            <div
+              key={event.id}
+              className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 px-6 py-5 border-b border-outline-variant hover:bg-surface-container-low transition-colors items-center group"
+            >
+              {/* Event Info */}
+              <div className="col-span-4 flex items-center gap-4">
+                <div className="w-14 h-14 flex-shrink-0 overflow-hidden border border-outline-variant bg-surface-container-high">
+                  {event.image ? (
+                    <img src={event.image} alt={event.title} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="material-symbols-outlined text-on-surface-variant opacity-40">image</span>
+                    </div>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="font-body-md font-bold text-on-surface truncate">{event.title}</p>
+                  <p className="font-label-sm text-label-sm text-on-surface-variant truncate">{event.location}</p>
                 </div>
               </div>
-              <div className="p-md flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="mb-md">
-                    <h3 className="font-headline-sm text-headline-sm text-on-surface mb-xs">{event.title}</h3>
-                    <div className="flex items-center text-on-surface-variant font-label-md mb-md">
-                      <span className="material-symbols-outlined text-[16px] mr-xs">calendar_today</span>
-                      {event.date} • {event.time || "11:00 PM"}
-                    </div>
+
+              {/* Date */}
+              <div className="col-span-2">
+                <p className="font-body-sm text-on-surface-variant">{event.date}</p>
+              </div>
+
+              {/* Tickets Sold */}
+              <div className="col-span-2">
+                <p className="font-body-md text-on-surface">
+                  {event.ticketsSold?.toLocaleString() || 0}
+                  {event.capacity ? <span className="text-on-surface-variant"> / {event.capacity.toLocaleString()}</span> : ''}
+                </p>
+                {event.capacity > 0 && (
+                  <div className="mt-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden w-24">
+                    <div
+                      className="h-full bg-primary rounded-full"
+                      style={{ width: `${Math.min(100, (event.ticketsSold / event.capacity) * 100)}%` }}
+                    />
                   </div>
-                  <div className="grid grid-cols-2 gap-sm mb-lg">
-                    <div className="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
-                      <p className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Tickets Sold</p>
-                      <div className="flex items-end gap-1">
-                        <span className="font-headline-sm text-headline-sm text-primary">{event.ticketsSold}</span>
-                        <span className="font-label-md text-label-md text-on-surface-variant mb-1">/ {event.capacity}</span>
-                      </div>
-                    </div>
-                    <div className="bg-surface-container-high p-sm rounded-lg border border-outline-variant/30">
-                      <p className="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Revenue</p>
-                      <span className="font-headline-sm text-headline-sm text-on-surface">{formatCurrency(event.revenue, event.priceLabel)}</span>
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-auto flex gap-xs pt-md border-t border-outline-variant">
-                  <button 
-                    onClick={() => cycleStatus(event.id)}
-                    className="flex-1 bg-surface-container-highest text-on-surface py-2 rounded font-label-md hover:bg-outline-variant transition-colors flex items-center justify-center gap-1 border border-outline-variant"
+                )}
+              </div>
+
+              {/* Revenue */}
+              <div className="col-span-2">
+                <p className="font-body-md font-bold text-on-surface">
+                  {event.revenue > 0 ? `₦${event.revenue.toLocaleString()}` : '—'}
+                </p>
+              </div>
+
+              {/* Status + Actions */}
+              <div className="col-span-2 flex items-center justify-between gap-2">
+                <span className={`font-label-caps text-xs border px-2 py-0.5 uppercase tracking-widest ${statusColors[event.status] || 'bg-surface-container text-on-surface-variant border-outline-variant'}`}>
+                  {event.status}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/discover/${event.id}`}
+                    title="View"
+                    className="p-1.5 hover:text-primary transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">sync</span>
-                    Cycle Status
-                  </button>
-                  <Link 
-                    href={`/events/${event.id}`}
-                    className="flex-1 border border-outline-variant text-on-surface-variant py-2 rounded font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors flex items-center justify-center gap-1 text-center"
+                    <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </Link>
+                  <Link
+                    href={`/dashboard/events/${event.id}`}
+                    title="Manage"
+                    className="p-1.5 hover:text-primary transition-colors"
                   >
-                    <span className="material-symbols-outlined text-[18px]">visibility</span>
-                    Public
+                    <span className="material-symbols-outlined text-[18px]">settings</span>
                   </Link>
                 </div>
               </div>
@@ -177,6 +154,6 @@ export default function DashboardEventsPage() {
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }

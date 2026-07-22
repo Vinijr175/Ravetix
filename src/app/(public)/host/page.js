@@ -1,248 +1,292 @@
 "use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { useApp } from '@/context/AppContext';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useApp } from '@/context/AppContext';
+import { uploadService } from '@/services/uploadService';
+
+const STEPS = ['Basic Info', 'Date & Venue', 'Tickets', 'Media', 'Preview'];
+
+const defaultTier = () => ({ name: '', price: '', description: '', qty: '', unlimited: true });
 
 export default function HostPage() {
-  const { addNewEvent } = useApp();
   const router = useRouter();
-  const [showForm, setShowForm] = useState(false);
+  const { user, addNewEvent } = useApp();
+  const [step, setStep] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [formData, setFormData] = useState({
-    title: "",
-    location: "",
-    date: "",
-    time: "",
-    price: "",
-    category: "Music",
-    description: "",
-    image: "https://lh3.googleusercontent.com/aida-public/AB6AXuB5-R8zFKMoRz4oGPELWqxfGlvj2d5pNyFGLkjZCWa6IWs1ErqSSpAjYL0PqLD0h8WWYPUKZbwxEuMiCg0fuSH8tX9gAmVNBXkJE5mFr6ggGawKEbLUKFiJZIaB0kZZHO8c0_6hK8fh1iNfxsjZJDMjZiGXa_mAZLarTxqUykjYB-bR3StQ4d0qzSBhksTzzhNVDe_32jSJiU8T2YVUSrBkUzFTbxvkiyOzyIJrJBicgPS2HwoH314eU3r3y_3NBZ_OA_HwaVSRQmBH"
+    title: '', category: 'Music', description: '',
+    date: '', time: '', location: '',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB5-R8zFKMoRz4oGPELWqxfGlvj2d5pNyFGLkjZCWa6IWs1ErqSSpAjYL0PqLD0h8WWYPUKZbwxEuMiCg0fuSH8tX9gAmVNBXkJE5mFr6ggGawKEbLUKFiJZIaB0kZZHO8c0_6hK8fh1iNfxsjZJDMjZiGXa_mAZLarTxqUykjYB-bR3StQ4d0qzSBhksTzzhNVDe_32jSJiU8T2YVUSrBkUzFTbxvkiyOzyIJrJBicgPS2HwoH314eU3r3y_3NBZ_OA_HwaVSRQmBH',
+    floorPlan: null,
   });
+  const [tickets, setTickets] = useState([{ name: 'General Admission', price: '', description: 'Standard entry', qty: '', unlimited: true }]);
+  const [imagePreview, setImagePreview] = useState(null);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+  // Route guard
+  useEffect(() => {
+    if (!user.isLoggedIn) { router.replace('/login'); return; }
+    if (user.role !== 'organizer') { router.replace('/'); }
+  }, [user, router]);
+
+  if (!user.isLoggedIn || user.role !== 'organizer') return null;
+
+  const handle = (e) => setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+
+  const updateTicket = (idx, field, value) => {
+    setTickets(prev => prev.map((t, i) => i === idx ? { ...t, [field]: value } : t));
+  };
+  const addTier = () => setTickets(prev => [...prev, defaultTier()]);
+  const removeTier = (idx) => setTickets(prev => prev.filter((_, i) => i !== idx));
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const result = await uploadService.uploadImage(file, 'banners');
+      setFormData(prev => ({ ...prev, image: result.url }));
+      setImagePreview(result.url);
+    } catch (err) { console.error(err); }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.title || !formData.location || !formData.date) return;
-    
-    // Create new event
-    addNewEvent({
-      ...formData,
-      price: Number(formData.price) || 0,
-      priceLabel: Number(formData.price) > 0 ? `₦${Number(formData.price).toLocaleString()}` : "FREE ENTRY"
-    });
-    
-    // Show success alert or navigate
-    alert("Event draft created successfully! Redirecting to dashboard...");
-    router.push('/dashboard/events');
+  const handleSubmit = async () => {
+    if (user.role !== 'organizer') return;
+    setIsSubmitting(true);
+    try {
+      const newEvent = {
+        ...formData,
+        tickets,
+        ticketTiers: tickets.map(t => ({
+          name: t.name,
+          price: Number(t.price) || 0,
+          description: t.description,
+          qty: t.unlimited ? 0 : Number(t.qty),
+          unlimited: t.unlimited,
+        })),
+        price: Number(tickets[0]?.price) || 0,
+        priceLabel: Number(tickets[0]?.price) > 0 ? `₦${Number(tickets[0].price).toLocaleString()}` : 'FREE ENTRY',
+        capacity: tickets.reduce((acc, t) => acc + (t.unlimited ? 9999 : Number(t.qty) || 0), 0) || 500,
+        organizerId: user.email,
+        status: 'draft',
+      };
+      addNewEvent(newEvent);
+      setIsSubmitting(false);
+      router.push('/dashboard/events');
+    } catch (err) {
+      console.error(err);
+      setIsSubmitting(false);
+    }
   };
+
+  const inputClass = "w-full px-4 py-3 border-2 border-black bg-white font-body-md outline-none focus:bg-surface-subtle transition-colors";
+  const labelClass = "block font-label-caps text-xs uppercase tracking-widest mb-2";
 
   return (
-    <main className="max-w-container-max mx-auto px-gutter mb-20">
-      {!showForm ? (
-        <>
-          {/* Hero Section */}
-          <section className="mt-16 mb-24 flex flex-col md:flex-row items-center gap-12 animate-fade-in">
-            <div className="w-full md:w-1/2 space-y-8">
-              <h1 className="font-headline-xl text-headline-xl text-on-surface leading-tight">
-                Sell tickets to your next event.
-              </h1>
-              <p className="font-body-lg text-body-lg text-text-muted max-w-md">
-                Simple tools to help you manage and grow your community. ravepass handles the tech so you can focus on the vibe.
-              </p>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 brutalist-card flex items-center justify-center bg-surface-container-low group-hover:bg-primary-container transition-colors">
-                    <span className="material-symbols-outlined text-on-surface group-hover:text-on-primary-container">bolt</span>
-                  </div>
-                  <span className="font-headline-md text-headline-md">Quick Setup</span>
-                </div>
-                <div className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 brutalist-card flex items-center justify-center bg-surface-container-low group-hover:bg-primary-container transition-colors">
-                    <span className="material-symbols-outlined text-on-surface group-hover:text-on-primary-container">verified_user</span>
-                  </div>
-                  <span className="font-headline-md text-headline-md">Secure Payments</span>
-                </div>
-                <div className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 brutalist-card flex items-center justify-center bg-surface-container-low group-hover:bg-primary-container transition-colors">
-                    <span className="material-symbols-outlined text-on-surface group-hover:text-on-primary-container">monitoring</span>
-                  </div>
-                  <span className="font-headline-md text-headline-md">Real-time Analytics</span>
-                </div>
-              </div>
-              <div className="pt-4">
-                <button 
-                  onClick={() => setShowForm(true)}
-                  className="font-button text-button px-12 py-5 brutalist-button-primary bg-primary text-white border-2 border-default brutalist-shadow hover:translate-x-[-2px] hover:translate-y-[-2px] active:scale-95 transition-all uppercase text-lg tracking-widest text-left"
-                >
-                  Create an Event
-                </button>
-              </div>
-            </div>
-            {/* Hero Image / Visual Representation */}
-            <div className="w-full md:w-1/2">
-              <div className="brutalist-card bg-white p-2 transform rotate-2 hover:rotate-0 transition-transform duration-500 overflow-hidden">
-                <img 
-                  referrerPolicy="no-referrer"
-                  alt="Event Dashboard" 
-                  className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700" 
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBR340ToYPOOW0C-1MkHKCzyAgA5zvAoHln5BkG4owbw32TUSiN-ZdSiucfDayBv2FVcJcADZUCkzynt7fgWE0gz1L_VZApuc21e4i4u72uAsmq3RKa5sTTbYSJ5h0DxX2gRx9WdWlMaxGY-EB1Ze339aIagTGw1PEMbBu0fz7kCy2Kwa_PIRMC-v8f5qYWYYAxNDsoOJy1aHwuDey5RRjtrinB7fauGdgI6HAvRMsQcpo2Xa9lH0AoIKPAMRw72TmsvBzVscKp40B"
-                />
-              </div>
-            </div>
-          </section>
+    <main className="min-h-screen py-16 px-gutter">
+      {/* Header */}
+      <div className="max-w-3xl mx-auto mb-10">
+        <div className="flex items-center gap-4 mb-2">
+          <button onClick={() => router.back()} className="font-body-sm text-sm text-text-muted hover:text-primary underline">← Back</button>
+        </div>
+        <h1 className="font-headline-xl text-4xl uppercase">Create a New Event</h1>
+        <p className="font-body-md text-text-muted mt-2">Fill in your event details and add ticket tiers to publish.</p>
+      </div>
 
-          {/* Stats / Proof Points */}
-          <section className="grid grid-cols-1 md:grid-cols-3 gap-0 brutalist-card divide-y md:divide-y-0 md:divide-x divide-black mb-24 bg-white brutalist-shadow">
-            <div className="p-12 text-center">
-              <h3 className="font-headline-xl text-headline-xl mb-2">10k+</h3>
-              <p className="font-label-caps text-label-caps text-text-muted uppercase tracking-widest">Events Hosted</p>
+      {/* Progress Steps */}
+      <div className="max-w-3xl mx-auto mb-10 flex items-center">
+        {STEPS.map((label, i) => (
+          <React.Fragment key={i}>
+            <div className="flex flex-col items-center gap-1 cursor-pointer" onClick={() => i < step && setStep(i)}>
+              <div className={`w-8 h-8 border-2 border-black flex items-center justify-center font-bold text-sm ${i <= step ? 'bg-primary text-white' : 'bg-white text-black'}`}>
+                {i < step ? '✓' : i + 1}
+              </div>
+              <span className="font-label-caps text-xs uppercase hidden sm:block">{label}</span>
             </div>
-            <div className="p-12 text-center">
-              <h3 className="font-headline-xl text-headline-xl mb-2">2M+</h3>
-              <p className="font-label-caps text-label-caps text-text-muted uppercase tracking-widest">Tickets Sold</p>
-            </div>
-            <div className="p-12 text-center">
-              <h3 className="font-headline-xl text-headline-xl mb-2">99.9%</h3>
-              <p className="font-label-caps text-label-caps text-text-muted uppercase tracking-widest">Uptime Record</p>
-            </div>
-          </section>
+            {i < STEPS.length - 1 && <div className={`flex-1 h-0.5 mx-1 ${i < step ? 'bg-primary' : 'bg-black/20'}`} />}
+          </React.Fragment>
+        ))}
+      </div>
 
-          {/* Featured Section Asymmetric */}
-          <section className="mb-24 flex flex-col md:flex-row gap-12">
-            <div className="flex-1 brutalist-card bg-primary-container p-8 text-on-primary-container relative overflow-hidden group hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] duration-150">
-              <div className="relative z-10">
-                <h2 className="font-headline-lg text-headline-lg mb-4 text-white">Built for Communities</h2>
-                <p className="font-body-md text-body-md mb-8 opacity-90 text-white/90">Our platform isn't just a ticket shop. It's a suite of tools designed to help you communicate with your fans directly through built-in SMS and email campaigns.</p>
-                <a className="font-button text-button text-white underline underline-offset-8 decoration-2 hover:decoration-4 transition-all" href="#">Learn about CRM →</a>
-              </div>
-              <span className="material-symbols-outlined absolute -bottom-10 -right-10 text-[200px] opacity-10 group-hover:scale-110 transition-transform duration-700">groups</span>
+      <div className="max-w-3xl mx-auto">
+        {/* Step 0: Basic Info */}
+        {step === 0 && (
+          <div className="brutalist-card border-2 border-black p-8 brutalist-shadow bg-white animate-fade-in space-y-6">
+            <h2 className="font-headline-lg text-2xl uppercase border-b-2 border-black pb-3">Basic Information</h2>
+            <div>
+              <label className={labelClass}>Event Title *</label>
+              <input name="title" value={formData.title} onChange={handle} required className={inputClass} placeholder="e.g. Electric Shore Sunset Party" />
             </div>
-            <div className="flex-1 brutalist-card bg-surface-subtle p-8 border-black border-2 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] duration-150">
-              <h2 className="font-headline-lg text-headline-lg mb-4">Instant Payouts</h2>
-              <p className="font-body-md text-body-md mb-8 text-text-muted">Same-day payouts for verified hosts, ensuring your event has the cash flow it needs to succeed. No monthly charges.</p>
-              <div className="flex gap-2">
-                <div className="w-8 h-8 rounded-full border border-black bg-white flex items-center justify-center">
-                  <span className="material-symbols-outlined text-xs">check</span>
-                </div>
-                <span className="font-label-caps text-label-caps pt-1 font-bold">SECURE PAYMENT INTEGRATION</span>
-              </div>
+            <div>
+              <label className={labelClass}>Category</label>
+              <select name="category" value={formData.category} onChange={handle} className={inputClass}>
+                {['Music', 'Nightlife', 'Workshops', 'Art', 'Sports', 'Comedy', 'Food & Drink'].map(c => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
             </div>
-          </section>
-        </>
-      ) : (
-        /* Event Creation Form */
-        <section className="mt-16 max-w-2xl mx-auto brutalist-card bg-white p-8 brutalist-shadow animate-fade-in">
-          <div className="flex justify-between items-center mb-8 border-b border-default pb-4">
-            <h2 className="font-headline-lg text-headline-lg uppercase">Create an Event Draft</h2>
-            <button 
-              onClick={() => setShowForm(false)}
-              className="font-button text-button hover:text-primary underline"
-            >
-              CANCEL
-            </button>
+            <div>
+              <label className={labelClass}>Description</label>
+              <textarea name="description" value={formData.description} onChange={handle} rows={4} className={inputClass} placeholder="Tell attendees what to expect..." />
+            </div>
+            <div className="flex justify-end">
+              <button onClick={() => { if (formData.title) setStep(1); }} className="py-3 px-10 bg-primary text-white border-2 border-black font-button uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                Next: Date & Venue →
+              </button>
+            </div>
           </div>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="flex flex-col gap-2">
-              <label className="font-label-caps text-label-caps uppercase">Event Title *</label>
-              <input 
-                name="title"
-                value={formData.title}
-                onChange={handleInputChange}
-                required
-                className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                placeholder="e.g. Electric Shore Sunset Party" 
-                type="text"
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-2">
-                <label className="font-label-caps text-label-caps uppercase">Location / Venue *</label>
-                <input 
-                  name="location"
-                  value={formData.location}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                  placeholder="e.g. Hard Rock Beach, Lagos" 
-                  type="text"
-                />
+        )}
+
+        {/* Step 1: Date & Venue */}
+        {step === 1 && (
+          <div className="brutalist-card border-2 border-black p-8 brutalist-shadow bg-white animate-fade-in space-y-6">
+            <h2 className="font-headline-lg text-2xl uppercase border-b-2 border-black pb-3">Date & Venue</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className={labelClass}>Date *</label>
+                <input name="date" value={formData.date} onChange={handle} type="date" required className={inputClass} />
               </div>
-              <div className="flex flex-col gap-2">
-                <label className="font-label-caps text-label-caps uppercase">Category</label>
-                <select 
-                  name="category"
-                  value={formData.category}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none"
-                >
-                  <option value="Music">Music</option>
-                  <option value="Workshops">Workshops</option>
-                  <option value="Nightlife">Nightlife</option>
-                  <option value="Art">Art</option>
-                </select>
+              <div>
+                <label className={labelClass}>Start Time</label>
+                <input name="time" value={formData.time} onChange={handle} type="time" className={inputClass} />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-2">
-                <label className="font-label-caps text-label-caps uppercase">Date *</label>
-                <input 
-                  name="date"
-                  value={formData.date}
-                  onChange={handleInputChange}
-                  required
-                  className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                  placeholder="e.g. SEP 12, 2024" 
-                  type="text"
-                />
+            <div>
+              <label className={labelClass}>Venue / Location *</label>
+              <input name="location" value={formData.location} onChange={handle} required className={inputClass} placeholder="e.g. Hard Rock Beach, Lagos" />
+            </div>
+            <div className="flex gap-4 justify-between">
+              <button onClick={() => setStep(0)} className="py-3 px-10 border-2 border-black font-button uppercase tracking-widest hover:bg-surface-subtle transition-colors">← Back</button>
+              <button onClick={() => { if (formData.date && formData.location) setStep(2); }} className="py-3 px-10 bg-primary text-white border-2 border-black font-button uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                Next: Tickets →
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 2: Tickets */}
+        {step === 2 && (
+          <div className="brutalist-card border-2 border-black p-8 brutalist-shadow bg-white animate-fade-in space-y-6">
+            <h2 className="font-headline-lg text-2xl uppercase border-b-2 border-black pb-3">Ticket Tiers</h2>
+            <div className="space-y-4">
+              {tickets.map((tier, idx) => (
+                <div key={idx} className="border-2 border-black p-5 bg-surface-subtle space-y-3">
+                  <div className="flex justify-between items-center">
+                    <p className="font-label-caps text-xs uppercase font-bold">Tier {idx + 1}</p>
+                    {tickets.length > 1 && (
+                      <button onClick={() => removeTier(idx)} className="text-xs font-button text-red-600 hover:underline uppercase">Remove</button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className={labelClass}>Ticket Name *</label>
+                      <input value={tier.name} onChange={e => updateTicket(idx, 'name', e.target.value)} className={inputClass} placeholder="e.g. VIP Pass" />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Price (₦) — 0 = Free</label>
+                      <input type="number" value={tier.price} onChange={e => updateTicket(idx, 'price', e.target.value)} className={inputClass} placeholder="0" />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className={labelClass}>Description</label>
+                      <input value={tier.description} onChange={e => updateTicket(idx, 'description', e.target.value)} className={inputClass} placeholder="What's included?" />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Quantity</label>
+                      <div className="flex gap-2 items-center">
+                        <input type="number" disabled={tier.unlimited} value={tier.qty} onChange={e => updateTicket(idx, 'qty', e.target.value)} className={`${inputClass} flex-1 disabled:opacity-40`} placeholder="100" />
+                        <label className="flex items-center gap-2 cursor-pointer whitespace-nowrap">
+                          <input type="checkbox" checked={tier.unlimited} onChange={e => updateTicket(idx, 'unlimited', e.target.checked)} className="w-4 h-4 accent-primary" />
+                          <span className="font-body-sm text-xs">Unlimited</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              <button onClick={addTier} className="w-full py-3 border-2 border-dashed border-black font-button uppercase tracking-widest text-sm hover:bg-surface-subtle transition-colors">
+                + Add Another Ticket Tier
+              </button>
+            </div>
+            <div className="flex gap-4 justify-between">
+              <button onClick={() => setStep(1)} className="py-3 px-10 border-2 border-black font-button uppercase tracking-widest hover:bg-surface-subtle transition-colors">← Back</button>
+              <button onClick={() => { if (tickets.every(t => t.name)) setStep(3); }} className="py-3 px-10 bg-primary text-white border-2 border-black font-button uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                Next: Media →
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 3: Media */}
+        {step === 3 && (
+          <div className="brutalist-card border-2 border-black p-8 brutalist-shadow bg-white animate-fade-in space-y-6">
+            <h2 className="font-headline-lg text-2xl uppercase border-b-2 border-black pb-3">Event Media</h2>
+            <div>
+              <label className={labelClass}>Event Banner Image</label>
+              <div className="border-2 border-dashed border-black p-8 text-center cursor-pointer hover:bg-surface-subtle transition-colors">
+                {imagePreview ? (
+                  <img src={imagePreview} alt="Preview" className="w-full max-h-48 object-cover mb-4" />
+                ) : (
+                  <span className="material-symbols-outlined text-5xl text-text-muted opacity-50 mb-3 block">add_photo_alternate</span>
+                )}
+                <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" id="banner-upload" />
+                <label htmlFor="banner-upload" className="font-button text-sm uppercase cursor-pointer hover:text-primary transition-colors underline">
+                  {imagePreview ? 'Change Image' : 'Upload Banner Image'}
+                </label>
               </div>
-              <div className="flex flex-col gap-2">
-                <label className="font-label-caps text-label-caps uppercase">Time</label>
-                <input 
-                  name="time"
-                  value={formData.time}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                  placeholder="e.g. 10:00 PM" 
-                  type="text"
-                />
+              <p className="font-body-sm text-xs text-text-muted mt-2">Or paste an image URL below:</p>
+              <input name="image" value={formData.image} onChange={handle} className={`${inputClass} mt-2`} placeholder="https://..." />
+            </div>
+            <div className="flex gap-4 justify-between">
+              <button onClick={() => setStep(2)} className="py-3 px-10 border-2 border-black font-button uppercase tracking-widest hover:bg-surface-subtle transition-colors">← Back</button>
+              <button onClick={() => setStep(4)} className="py-3 px-10 bg-primary text-white border-2 border-black font-button uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                Preview Event →
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 4: Preview */}
+        {step === 4 && (
+          <div className="space-y-6 animate-fade-in">
+            <div className="brutalist-card border-2 border-black brutalist-shadow overflow-hidden">
+              <div className="relative h-56 border-b-2 border-black bg-black">
+                <img src={formData.image} alt="Event Banner" className="w-full h-full object-cover opacity-70 grayscale" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                <div className="absolute bottom-0 p-6">
+                  <span className="bg-primary text-white font-button text-xs px-3 py-1 border-2 border-black uppercase mb-3 inline-block">{formData.category}</span>
+                  <h2 className="font-headline-xl text-3xl text-white uppercase">{formData.title}</h2>
+                </div>
+              </div>
+              <div className="p-6 bg-white grid grid-cols-3 gap-4 border-b-2 border-black">
+                <div><p className="font-label-caps text-xs text-text-muted uppercase">Date</p><p className="font-bold">{formData.date}</p></div>
+                <div><p className="font-label-caps text-xs text-text-muted uppercase">Time</p><p className="font-bold">{formData.time || 'TBC'}</p></div>
+                <div><p className="font-label-caps text-xs text-text-muted uppercase">Venue</p><p className="font-bold">{formData.location}</p></div>
+              </div>
+              <div className="p-6 bg-white border-b-2 border-black">
+                <p className="font-label-caps text-xs text-text-muted uppercase mb-2">About</p>
+                <p className="font-body-md text-on-surface/80">{formData.description || 'No description provided.'}</p>
+              </div>
+              <div className="p-6 bg-white space-y-2">
+                <p className="font-label-caps text-xs text-text-muted uppercase mb-3">Ticket Tiers</p>
+                {tickets.map((t, i) => (
+                  <div key={i} className="flex justify-between items-center border-2 border-black p-3">
+                    <span className="font-body-md font-bold">{t.name || `Tier ${i + 1}`}</span>
+                    <span className="font-headline-md font-black">{Number(t.price) === 0 ? 'FREE' : `₦${Number(t.price).toLocaleString()}`}</span>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="font-label-caps text-label-caps uppercase">Ticket Price (₦) - Leave 0 for Free</label>
-              <input 
-                name="price"
-                value={formData.price}
-                onChange={handleInputChange}
-                className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                placeholder="e.g. 25000" 
-                type="number"
-              />
+            <div className="flex gap-4 justify-between">
+              <button onClick={() => setStep(3)} className="py-3 px-10 border-2 border-black font-button uppercase tracking-widest hover:bg-surface-subtle transition-colors">← Edit</button>
+              <button onClick={handleSubmit} disabled={isSubmitting} className="py-3 px-10 bg-primary text-white border-2 border-black font-button uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all disabled:opacity-60">
+                {isSubmitting ? 'Saving Draft...' : '🚀 Publish Event Draft'}
+              </button>
             </div>
-            <div className="flex flex-col gap-2">
-              <label className="font-label-caps text-label-caps uppercase">Description</label>
-              <textarea 
-                name="description"
-                value={formData.description}
-                onChange={handleInputChange}
-                rows={4}
-                className="w-full px-4 py-3 border border-default bg-white font-body-md text-body-md transition-all outline-none" 
-                placeholder="Give details about your event, DJ lineup, age requirements..."
-              />
-            </div>
-            <button 
-              type="submit"
-              className="w-full py-4 bg-primary text-white border-2 border-default font-button text-button uppercase tracking-widest hover:brightness-110 transition-colors active:scale-95"
-            >
-              SUBMIT EVENT FOR REVIEW
-            </button>
-          </form>
-        </section>
-      )}
+          </div>
+        )}
+      </div>
     </main>
   );
 }
